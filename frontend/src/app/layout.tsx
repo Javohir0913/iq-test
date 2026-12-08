@@ -8,6 +8,7 @@ import { themeInitScript } from "@/lib/themeScript";
 import { AuthProvider } from "@/lib/auth";
 import { TelegramProvider } from "@/lib/telegram";
 import { currentSeason } from "@/lib/season";
+import { Snowfall } from "@/components/Snowfall";
 
 async function getLang(): Promise<Lang> {
   return toLang((await cookies()).get(LANG_COOKIE)?.value);
@@ -51,7 +52,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <I18nProvider initialLang={lang}>
           <ThemeProvider>
             <TelegramProvider>
-              <AuthProvider>{children}</AuthProvider>
+              <AuthProvider>
+                {children}
+                {currentSeason() === "winter" && <Snowfall />}
+              </AuthProvider>
             </TelegramProvider>
           </ThemeProvider>
         </I18nProvider>

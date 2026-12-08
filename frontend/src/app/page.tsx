@@ -6,7 +6,8 @@ import { HeroPuzzle } from "@/components/HeroPuzzle";
 import { RevealScope } from "@/components/RevealScope";
 import { ArrowRight, Clock, Flag, Grid } from "@/components/icons";
 import { Crystal, CurvedArrow, Grid3, Star } from "@/components/shapes";
-import { IceField, WinterPuzzle } from "@/components/WinterPuzzle";
+import { IceField } from "@/components/WinterPuzzle";
+import { WinterGame } from "@/components/WinterGame";
 import { currentSeason } from "@/lib/season";
 import { ButtonLink } from "@/components/button";
 import { LANG_COOKIE, toLang, translate, translateList, type Lang } from "@/i18n/core";
@@ -82,7 +83,7 @@ export default async function HomePage() {
             </div>
             <div className="mx-auto w-full max-w-[440px]">
               {winter ? (
-                <WinterPuzzle label={t("home.winter_puzzle")} total={meta.question_count} />
+                <WinterGame total={meta.question_count} />
               ) : (
                 <HeroPuzzle brand={t("common.brand")} total={meta.question_count} />
               )}

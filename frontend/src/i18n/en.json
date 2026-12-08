@@ -72,7 +72,18 @@
     "final_text": "Find a quiet place, set aside {minutes} minutes and begin.",
     "winter_puzzle": "Winter puzzle: which crystal comes next?",
     "disclaimer": "The result is given as a score, a percentage and a level. The test is not normed, so it does not produce an IQ number.",
-    "footer": "© {year} Logic test"
+    "footer": "© {year} Logic test",
+    "wp": {
+      "pick": "Find the rule and pick an answer.",
+      "wrong": "Not this one.",
+      "hint": "Hint: along a row the {a} changes, down a column the {b}.",
+      "attr_tip": "arm tips",
+      "attr_branches": "number of branches",
+      "correct": "Correct! Streak: {n}.",
+      "best": "Best: {n}",
+      "next": "Another one",
+      "real": "Take the real test"
+    }
   },
   "start": {
     "title": "Before you start",

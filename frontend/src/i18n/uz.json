@@ -72,7 +72,18 @@
     "final_text": "Tinch joy toping, {minutes} daqiqa vaqt ajrating va boshlang.",
     "winter_puzzle": "Qishki jumboq: qaysi kristall keyingisi?",
     "disclaimer": "Natija ball, foiz va daraja sifatida beriladi. Test normalashtirilmagan, shuning uchun u IQ raqamini bermaydi.",
-    "footer": "© {year} Mantiqiy test"
+    "footer": "© {year} Mantiqiy test",
+    "wp": {
+      "pick": "Qonuniyatni toping va javobni tanlang.",
+      "wrong": "Bu emas.",
+      "hint": "Maslahat: qator bo‘ylab {a}, ustun bo‘ylab {b} o‘zgaradi.",
+      "attr_tip": "qo‘l uchlari",
+      "attr_branches": "shoxchalar soni",
+      "correct": "To‘g‘ri! Ketma-ket: {n}.",
+      "best": "Rekord: {n}",
+      "next": "Yana bitta",
+      "real": "Haqiqiy testga o‘tish"
+    }
   },
   "start": {
     "title": "Boshlashdan oldin",
