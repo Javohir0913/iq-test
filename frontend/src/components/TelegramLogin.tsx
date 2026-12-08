@@ -6,7 +6,7 @@ import { useI18n } from "@/i18n";
 import { useAuth } from "@/lib/auth";
 import { useMeta } from "@/lib/useMeta";
 import { Send, Spinner } from "./icons";
-import { Star } from "./shapes";
+import { DecorStar } from "./shapes";
 
 declare global {
   interface Window {
@@ -68,7 +68,7 @@ export function LoginCard() {
   return (
     <div className="relative overflow-hidden rounded-panel border border-line bg-surface p-6 text-center shadow-soft sm:p-10">
       <div aria-hidden className="absolute -right-6 -top-6 text-ink/[0.06]">
-        <Star points={4} inner={0.4} size={120} />
+        <DecorStar points={4} inner={0.4} size={120} />
       </div>
       <div className="relative">
         <span className="mx-auto grid h-16 w-16 place-items-center rounded-panel bg-[#229ED9] text-white shadow-soft">

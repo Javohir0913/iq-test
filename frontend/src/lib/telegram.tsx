@@ -109,7 +109,10 @@ export function TelegramProvider({ children }: { children: React.ReactNode }) {
   // Telegram sarlavha/fon ranglarini sayt mavzusiga moslash
   useEffect(() => {
     if (!webApp) return;
-    const color = resolved === "dark" ? "#0C121D" : "#FBFAF7";
+    // Qish mavsumida (html[data-season="winter"]) globals.css dagi --page ranglari
+    const winter = document.documentElement.dataset.season === "winter";
+    const color =
+      resolved === "dark" ? (winter ? "#06111F" : "#0C121D") : winter ? "#F2F6FA" : "#FBFAF7";
     try {
       webApp.setHeaderColor?.(color);
       webApp.setBackgroundColor?.(color);

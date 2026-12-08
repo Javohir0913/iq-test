@@ -53,7 +53,7 @@ export function HeroPuzzle({ brand, total }: { brand: string; total: number }) {
             <div
               key={l}
               className={`anim-fade-up grid h-9 place-items-center rounded-[10px] border text-xs font-bold ${
-                i === 3 ? "border-accent bg-accent/10 text-[#B83A16]" : "border-paper-line bg-paper text-paper-ink/80"
+                i === 3 ? "border-accent bg-accent/10 text-accent-strong" : "border-paper-line bg-paper text-paper-ink/80"
               }`}
               style={delay(0.4 + i * 0.04)}
             >

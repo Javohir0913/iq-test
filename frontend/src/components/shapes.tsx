@@ -83,3 +83,76 @@ export function Diamond({ size = 48, ...rest }: ShapeProps) {
     </svg>
   );
 }
+
+// ---------- Qish: qoida bo‘yicha o‘sadigan muz kristali ----------
+// 6 ta qo‘l (60° simmetriya). `branches` — har qo‘ldagi yon shoxchalar soni (0–3),
+// `tip` — qo‘l uchi: oddiy, ayri (fork) yoki olti burchakli plastinka (plate).
+export type CrystalTip = "plain" | "fork" | "plate";
+
+function crystalPaths(branches: number, tip: CrystalTip) {
+  const arm: string[] = [];
+  const R = 37;
+  arm.push(`M50 50L50 ${50 - R}`);
+  const spots = [0.4, 0.58, 0.74].slice(0, branches);
+  spots.forEach((t, i) => {
+    const y = 50 - R * t;
+    const len = 13 - i * 3;
+    const dx = len * Math.sin(Math.PI / 3);
+    const dy = len * Math.cos(Math.PI / 3);
+    arm.push(`M50 ${y.toFixed(1)}L${(50 - dx).toFixed(1)} ${(y - dy).toFixed(1)}M50 ${y.toFixed(1)}L${(50 + dx).toFixed(1)} ${(y - dy).toFixed(1)}`);
+  });
+  if (tip === "fork") arm.push(`M50 ${50 - R}L42.5 ${50 - R - 8}M50 ${50 - R}L57.5 ${50 - R - 8}`);
+  if (tip === "plate") {
+    const cy = 50 - R - 5;
+    const h: string[] = [];
+    for (let k = 0; k < 6; k++) {
+      const a = (Math.PI / 3) * k;
+      h.push(`${(50 + 6.2 * Math.cos(a)).toFixed(1)} ${(cy + 6.2 * Math.sin(a)).toFixed(1)}`);
+    }
+    arm.push(`M${h.join("L")}Z`);
+  }
+  return arm.join("");
+}
+
+export function Crystal({
+  size = 48,
+  branches = 2,
+  tip = "plain",
+  weight = 4,
+  draw = false,
+  ...rest
+}: ShapeProps & { branches?: number; tip?: CrystalTip; weight?: number; draw?: boolean }) {
+  const d = crystalPaths(branches, tip);
+  return (
+    <svg viewBox="0 0 100 100" width={size} height={size} aria-hidden fill="none" {...rest}>
+      <g stroke="currentColor" strokeWidth={weight} strokeLinecap="round" strokeLinejoin="round">
+        {Array.from({ length: 6 }, (_, k) => (
+          <path
+            key={k}
+            d={d}
+            transform={`rotate(${k * 60} 50 50)`}
+            pathLength={draw ? 1 : undefined}
+            className={draw ? "anim-draw" : undefined}
+            style={draw ? ({ ["--draw-delay" as string]: `${0.15 * k}s` } as React.CSSProperties) : undefined}
+          />
+        ))}
+        <path d="M50 44.5 54.8 47.3V52.7L50 55.5 45.2 52.7V47.3Z" />
+      </g>
+    </svg>
+  );
+}
+
+// Bezak yulduz: qish mavsumida o‘rniga muz kristali chiqadi (CSS bilan, hydration'siz)
+export function DecorStar({
+  points = 4,
+  inner = 0.4,
+  size = 48,
+  className = "",
+}: { points?: number; inner?: number; size?: number; className?: string }) {
+  return (
+    <>
+      <Star points={points} inner={inner} size={size} className={`no-winter ${className}`} />
+      <Crystal size={size} tip="plate" branches={2} weight={size > 60 ? 3 : 5} className={`only-winter ${className}`} />
+    </>
+  );
+}

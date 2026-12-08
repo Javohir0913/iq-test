@@ -30,7 +30,7 @@ export function ProgressBar({ value, max, label, className = "" }: { value: numb
       className={`h-1.5 w-full overflow-hidden rounded-full bg-ink/[0.08] ${className}`}
     >
       <motion.div
-        className="h-full rounded-full bg-gradient-to-r from-accent to-[#F08A5D]"
+        className="h-full rounded-full bg-gradient-to-r from-accent to-accent-2"
         initial={false}
         animate={{ width: `${pct}%` }}
         transition={{ type: "spring", stiffness: 120, damping: 22 }}

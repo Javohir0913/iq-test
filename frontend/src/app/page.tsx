@@ -5,7 +5,9 @@ import { Header } from "@/components/Header";
 import { HeroPuzzle } from "@/components/HeroPuzzle";
 import { RevealScope } from "@/components/RevealScope";
 import { ArrowRight, Clock, Flag, Grid } from "@/components/icons";
-import { CurvedArrow, Grid3, Star } from "@/components/shapes";
+import { Crystal, CurvedArrow, Grid3, Star } from "@/components/shapes";
+import { IceField, WinterPuzzle } from "@/components/WinterPuzzle";
+import { currentSeason } from "@/lib/season";
 import { ButtonLink } from "@/components/button";
 import { LANG_COOKIE, toLang, translate, translateList, type Lang } from "@/i18n/core";
 import { getServerMeta } from "@/lib/serverMeta";
@@ -17,13 +19,14 @@ const d = (s: number) => ({ ["--delay" as string]: `${s}s` });
 export default async function HomePage() {
   const lang: Lang = toLang((await cookies()).get(LANG_COOKIE)?.value);
   const meta = await getServerMeta();
+  const winter = currentSeason() === "winter";
   const t = (key: string, vars?: Record<string, string | number>) => translate(lang, key, vars);
   const vars = { count: meta.question_count, minutes: meta.duration_minutes };
   const steps = translateList<{ title: string; text: string }>(lang, "home.steps");
   const stepIcons = [Grid, Clock, Flag];
 
   const categories = [
-    { key: "numeric", icon: <span className="tabular text-xl font-bold">2·4·8</span>, tone: "bg-[#C9471F] text-white" },
+    { key: "numeric", icon: <span className="tabular text-xl font-bold">2·4·8</span>, tone: "bg-accent-strong text-white" },
     { key: "pattern", icon: <Grid3 size={34} filled={[0, 4, 8]} />, tone: "bg-ink text-page" },
     { key: "spatial", icon: <CurvedArrow size={34} />, tone: "bg-teal text-white" },
   ];
@@ -36,7 +39,8 @@ export default async function HomePage() {
         {/* Hero */}
         <section className="relative isolate overflow-hidden">
           <div className="dot-grid absolute inset-0 -z-10 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" />
-          <FloatingShapes className="-z-10" />
+          {winter && <div aria-hidden className="aurora absolute inset-x-0 top-0 -z-10 h-[420px] blur-2xl" />}
+          {winter ? <IceField className="-z-10" /> : <FloatingShapes className="-z-10" />}
           <div className="mx-auto grid max-w-6xl items-center gap-12 px-4 pb-16 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:pb-24">
             <div>
               <div className="anim-fade-up inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1.5 text-xs font-semibold text-muted shadow-soft backdrop-blur">
@@ -77,7 +81,11 @@ export default async function HomePage() {
               </dl>
             </div>
             <div className="mx-auto w-full max-w-[440px]">
-              <HeroPuzzle brand={t("common.brand")} total={meta.question_count} />
+              {winter ? (
+                <WinterPuzzle label={t("home.winter_puzzle")} total={meta.question_count} />
+              ) : (
+                <HeroPuzzle brand={t("common.brand")} total={meta.question_count} />
+              )}
             </div>
           </div>
         </section>
@@ -96,7 +104,7 @@ export default async function HomePage() {
                   <li
                     key={i}
                     style={d(0.08 * (i + 1))}
-                    className="reveal group relative overflow-hidden rounded-panel border border-line bg-surface p-6 shadow-soft transition-shadow hover:shadow-lift"
+                    className="frost reveal group relative overflow-hidden rounded-panel border border-line bg-surface p-6 shadow-soft transition-shadow hover:shadow-lift"
                   >
                     <div className="flex items-center justify-between">
                       <span className="grid h-11 w-11 place-items-center rounded-btn bg-panel text-ink">
@@ -135,11 +143,11 @@ export default async function HomePage() {
 
         {/* Yakuniy chaqiriq */}
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
-          <div className="reveal relative isolate overflow-hidden rounded-[28px] bg-[#1B2A41] px-6 py-12 text-white sm:px-12 sm:py-16">
+          <div className="reveal relative isolate overflow-hidden rounded-[28px] bg-night px-6 py-12 text-white sm:px-12 sm:py-16">
             <div aria-hidden className="anim-spin absolute -right-6 -top-8 -z-10 text-white/10" style={{ ["--dur" as string]: "60s" }}>
-              <Star points={8} inner={0.5} size={220} />
+              {winter ? <Crystal size={240} tip="fork" branches={3} weight={2.5} /> : <Star points={8} inner={0.5} size={220} />}
             </div>
-            <div aria-hidden className="absolute bottom-6 right-10 -z-10 hidden sm:block">
+            <div aria-hidden className="no-winter absolute bottom-6 right-10 -z-10 hidden sm:block">
               <Grid3 size={70} filled={[]} accent={8} className="text-white/30" />
             </div>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("home.final_title")}</h2>

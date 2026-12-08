@@ -11,6 +11,8 @@ const config: Config = {
         ink: token("ink"),
         accent: token("accent"),
         "accent-strong": token("accent-strong"),
+        "accent-2": token("accent-2"),
+        night: token("night"),
         teal: token("teal"),
         soft: token("soft"),
         panel: token("panel"),

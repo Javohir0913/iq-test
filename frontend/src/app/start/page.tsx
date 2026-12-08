@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Header } from "@/components/Header";
 import { ArrowRight, Check, Keyboard, Lock, Refresh, Send, Spinner } from "@/components/icons";
-import { Grid3, Star, Triangle } from "@/components/shapes";
+import { DecorStar, Grid3, Star, Triangle } from "@/components/shapes";
 import { Button, ButtonLink, Card, Skeleton } from "@/components/ui";
 import { useI18n } from "@/i18n";
 import { ApiError, api, authApi, type Progress, type StageProgress } from "@/lib/api";
@@ -323,7 +323,7 @@ export default function StartPage() {
             className="relative overflow-hidden rounded-panel border border-line bg-panel p-6 sm:p-8"
           >
             <div aria-hidden className="absolute -right-4 -top-4 flex gap-2 text-ink/[0.08]">
-              <Star points={4} inner={0.4} size={70} />
+              <DecorStar points={4} inner={0.4} size={70} />
             </div>
             <h2 className="text-lg font-bold tracking-tight">{t("start.rules_title")}</h2>
             <ul className="mt-5 space-y-3.5">

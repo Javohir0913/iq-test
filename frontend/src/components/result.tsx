@@ -43,7 +43,7 @@ export function ScoreRing({ score, max, size = 260, children }: { score: number;
         <defs>
           <linearGradient id="ring-grad" x1="0" y1="0" x2="1" y2="1">
             <stop offset="0%" stopColor="rgb(var(--accent))" />
-            <stop offset="100%" stopColor="#F2A07B" />
+            <stop offset="100%" stopColor="rgb(var(--accent-2))" />
           </linearGradient>
         </defs>
         <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(var(--ink) / 0.07)" strokeWidth={stroke} />

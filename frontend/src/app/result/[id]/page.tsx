@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Header } from "@/components/Header";
 import { Check, Clock, CloudOff, Download, Link, Refresh, Send, Share, Spinner } from "@/components/icons";
 import { CategoryBar, CountUp, ScoreRing } from "@/components/result";
-import { Grid3, Star, Triangle } from "@/components/shapes";
+import { DecorStar, Grid3, Star, Triangle } from "@/components/shapes";
 import { Button, ButtonLink, Card, Modal, Skeleton, StateView } from "@/components/ui";
 import { localized, useI18n } from "@/i18n";
 import { ApiError, api, type AttemptResult } from "@/lib/api";
@@ -239,7 +239,7 @@ function Stat({ label, value, small = false }: { label: string; value: React.Rea
 function Decor() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 -z-0">
-      <Star points={4} inner={0.38} size={40} className="absolute right-8 top-8 text-ink/80" />
+      <DecorStar points={4} inner={0.38} size={40} className="absolute right-8 top-8 text-ink/80" />
       <Triangle size={22} className="absolute right-24 top-20 text-teal/70" />
     </div>
   );

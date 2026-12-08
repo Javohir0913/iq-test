@@ -13,7 +13,11 @@ export function Logo({ compact = false }: { compact?: boolean }) {
       <span aria-hidden className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-[10px] bg-ink text-page shadow-soft transition-transform duration-300 group-hover:rotate-[-6deg]">
         <svg viewBox="0 0 36 36" width="36" height="36" aria-hidden>
           <path d="M12 7l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="currentColor" />
-          <rect x="19" y="19" width="11" height="11" rx="3" fill="rgb(var(--accent))" />
+          <rect className="no-winter" x="19" y="19" width="11" height="11" rx="3" fill="rgb(var(--accent))" />
+          {/* Qish: kvadrat o‘rnida kichik muz kristali */}
+          <g className="only-winter" stroke="rgb(var(--accent))" strokeWidth="2" strokeLinecap="round">
+            <path d="M24.5 18.5v12M19.3 21.5l10.4 6M19.3 27.5l10.4-6" />
+          </g>
         </svg>
       </span>
       {!compact && <span className="hidden whitespace-nowrap text-[15px] font-bold tracking-tight min-[420px]:inline">{t("common.brand")}</span>}

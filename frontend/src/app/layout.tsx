@@ -7,6 +7,7 @@ import { ThemeProvider } from "@/lib/theme";
 import { themeInitScript } from "@/lib/themeScript";
 import { AuthProvider } from "@/lib/auth";
 import { TelegramProvider } from "@/lib/telegram";
+import { currentSeason } from "@/lib/season";
 
 async function getLang(): Promise<Lang> {
   return toLang((await cookies()).get(LANG_COOKIE)?.value);
@@ -22,20 +23,23 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export const viewport: Viewport = {
-  width: "device-width",
-  initialScale: 1,
-  viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#FBFAF7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0C121D" },
-  ],
-};
+export function generateViewport(): Viewport {
+  const winter = currentSeason() === "winter";
+  return {
+    width: "device-width",
+    initialScale: 1,
+    viewportFit: "cover",
+    themeColor: [
+      { media: "(prefers-color-scheme: light)", color: winter ? "#F2F6FA" : "#FBFAF7" },
+      { media: "(prefers-color-scheme: dark)", color: winter ? "#06111F" : "#0C121D" },
+    ],
+  };
+}
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
   return (
-    <html lang={lang} suppressHydrationWarning>
+    <html lang={lang} data-season={currentSeason() ?? undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

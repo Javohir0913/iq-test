@@ -67,6 +67,100 @@
   color-scheme: dark;
 }
 
+/* Ikkinchi gradient rangi (progress, natija halqasi) va qorong‘i blok foni */
+:root {
+  --accent-2: 240 138 93;
+  --night: 27 42 65;
+}
+
+/* ---------- QISH MAVSUMI: "muz kristali" palitrasi ----------
+   Yorug‘: ayozli qog‘oz + qutb ko‘ki + brusnika (qishki rezavor) urg‘usi.
+   Qorong‘i: qutb tuni + muzlik firuzasi + shimol yog‘dusi. */
+html[data-season="winter"] {
+  --ink: 14 34 56; /* #0E2238 */
+  --accent: 210 56 79; /* #D2384F brusnika */
+  --accent-strong: 179 39 64; /* #B32740 — oq matn bilan 6.4:1 */
+  --accent-2: 31 134 168; /* #1F86A8 muzlik */
+  --teal: 31 134 168;
+  --soft: 157 191 214;
+  --panel: 227 236 244;
+  --page: 242 246 250; /* #F2F6FA */
+  --line: 204 218 230;
+  --muted: 98 117 138;
+  --surface: 255 255 255;
+  --surface-2: 234 241 247;
+  --shadow: 14 34 56;
+  --night: 10 28 48; /* #0A1C30 */
+  --paper-panel: 232 239 246;
+  --paper-line: 204 218 230;
+}
+html[data-season="winter"].dark {
+  --ink: 230 240 248;
+  --accent: 255 111 134; /* #FF6F86 */
+  --accent-strong: 194 46 72;
+  --accent-2: 99 203 232; /* #63CBE8 */
+  --teal: 99 203 232;
+  --soft: 110 147 174;
+  --panel: 19 38 61;
+  --page: 6 17 31; /* #06111F */
+  --line: 31 53 80;
+  --muted: 141 162 184;
+  --surface: 12 27 46;
+  --surface-2: 16 34 56;
+  --shadow: 0 0 0;
+  --night: 9 31 54;
+  --paper-panel: 232 239 246;
+  --paper-line: 204 218 230;
+}
+
+/* Shimol yog‘dusi — faqat qish + qorong‘i rejimda, hero tepasida */
+.aurora {
+  display: none;
+}
+html[data-season="winter"].dark .aurora {
+  display: block;
+  background:
+    radial-gradient(60% 55% at 22% 0%, rgb(99 203 232 / 0.22), transparent 70%),
+    radial-gradient(45% 50% at 70% 0%, rgb(140 120 255 / 0.16), transparent 70%),
+    radial-gradient(40% 40% at 95% 10%, rgb(80 230 180 / 0.1), transparent 70%);
+  animation: aurora-sway 18s ease-in-out infinite alternate;
+}
+@keyframes aurora-sway {
+  from {
+    transform: translateX(-3%) scaleY(1);
+  }
+  to {
+    transform: translateX(3%) scaleY(1.12);
+  }
+}
+
+/* Ayoz: kartochkalar burchagida nozik muz naqshi (faqat qish) */
+html[data-season="winter"] .frost {
+  position: relative;
+}
+html[data-season="winter"] .frost::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background:
+    radial-gradient(120px 80px at 100% 0%, rgb(var(--teal) / 0.1), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90' fill='none' stroke='%2363CBE8' stroke-width='1' stroke-linecap='round' opacity='.45'%3E%3Cpath d='M90 0 62 28M76 14l-2-10M76 14l10 2M66 24l-3-8M66 24l8 3M62 28 50 30M62 28l-2 12'/%3E%3C/svg%3E")
+      no-repeat right top;
+}
+
+/* Mavsumga qarab ko‘rsatish/yashirish (client komponentlarda hydration'siz) */
+.only-winter {
+  display: none !important;
+}
+html[data-season="winter"] .only-winter {
+  display: revert !important;
+}
+html[data-season="winter"] .no-winter {
+  display: none !important;
+}
+
 html {
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
@@ -192,7 +286,7 @@ body {
 }
 .anim-draw {
   stroke-dasharray: 1;
-  animation: draw 0.9s ease-in-out 0.4s both;
+  animation: draw var(--draw-dur, 0.9s) ease-in-out var(--draw-delay, 0.4s) both;
 }
 
 @keyframes fade-in {
