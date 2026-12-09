@@ -237,8 +237,17 @@
   function renderAll(){ renderPage(); renderList(); renderProps(); $("ce-accent").value=ACC(); fit(); }
   function change(full=true){ setDirty(true); if(full) renderAll(); else { renderPage(); } }
 
-  function fit(){ const avail=stage.clientWidth-32; scale=Math.min(1.4,avail/P.w); page.style.transform=`scale(${scale})`; stage.style.height=(P.h*scale+32)+"px"; }
+  // Sahifa ochilganda admin panel kengligi hali 0 bo‘lishi mumkin — kenglik o‘zgarishini kuzatib, har safar qayta moslaymiz
+  let lastW=0;
+  function fit(){
+    const avail=stage.clientWidth-32;
+    if(avail<50){ requestAnimationFrame(fit); return; }
+    if(Math.abs(avail-lastW)<1) return; lastW=avail;
+    scale=Math.min(1.4,avail/P.w); page.style.transform=`scale(${scale})`; stage.style.height=(P.h*scale+32)+"px";
+  }
+  if(window.ResizeObserver) new ResizeObserver(()=>fit()).observe(stage);
   window.addEventListener("resize",fit);
+  window.addEventListener("load",()=>{lastW=0; fit();});
 
   // --- surish ---
   function startDrag(e,el,node){
