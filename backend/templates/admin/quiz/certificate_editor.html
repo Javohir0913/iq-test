@@ -66,8 +66,14 @@
   <div>
     <div class="ce-stage" id="ce-stage"><div class="ce-page" id="ce-page"><div class="ce-frame"></div><div class="ce-guide" id="gv"></div><div class="ce-guide" id="gh"></div></div></div>
     <p class="ce-hint">Elementni sichqoncha (yoki barmoq) bilan surib joyini o‘zgartiring. Tanlangan elementni klaviatura strelkalari bilan 1 pt, Shift bilan 10 pt suring. Delete — yashirish. Sahifa o‘rtasiga va boshqa elementlarga yaqinlashganda avtomatik tekislanadi.</p>
-    <div class="ce-preview" id="ce-preview"><iframe name="ce-frame" title="PDF namunasi"></iframe></div>
-    <form id="ce-pdf-form" method="post" action="{% url 'admin:quiz_certificate_preview' %}" target="ce-frame" hidden>{% csrf_token %}<input name="layout"><input name="lang"></form>
+    <div class="ce-preview" id="ce-preview">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px">
+        <b id="ce-pdf-status" style="font-size:13px">PDF namunasi</b>
+        <a class="ce-btn small" id="ce-pdf-open" target="_blank" rel="noopener" hidden>Yangi oynada ochish</a>
+      </div>
+      <iframe id="ce-pdf-frame" title="PDF namunasi"></iframe>
+    </div>
+    <div id="ce-csrf" hidden>{% csrf_token %}</div>
   </div>
 
   <aside class="ce-panel">
@@ -102,7 +108,7 @@
   const hist=[];
   const page=$("ce-page"), stage=$("ce-stage");
   page.style.width=P.w+"px"; page.style.height=P.h+"px";
-  const csrf=document.querySelector("#ce-pdf-form [name=csrfmiddlewaretoken]").value;
+  const csrf=document.querySelector("#ce-csrf [name=csrfmiddlewaretoken]").value;
   const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const clone=o=>JSON.parse(JSON.stringify(o));
   const LBL={uz:"UZ",ru:"RU",en:"EN"};
@@ -303,7 +309,26 @@
     }catch(err){ alert("Saqlab bo‘lmadi: "+err.message); } finally{ btn.disabled=false; }
   }
   if($("ce-save")) $("ce-save").onclick=save;
-  $("ce-pdf").onclick=()=>{ const f=$("ce-pdf-form"); f.elements.namedItem("layout").value=JSON.stringify(L); f.elements.namedItem("lang").value=lang; $("ce-preview").style.display="block"; f.submit(); setTimeout(()=>$("ce-preview").scrollIntoView({behavior:"smooth"}),150); };
+  let pdfUrl=null, pdfBusy=false;
+  $("ce-pdf").onclick=async()=>{
+    if(pdfBusy) return; pdfBusy=true;
+    const btn=$("ce-pdf"), st=$("ce-pdf-status"), fr=$("ce-pdf-frame"), op=$("ce-pdf-open");
+    btn.disabled=true; btn.textContent="Tayyorlanmoqda…"; $("ce-preview").style.display="block"; st.textContent="PDF tayyorlanmoqda…"; op.hidden=true;
+    const t0=performance.now();
+    try{
+      const body=new URLSearchParams({layout:JSON.stringify(L),lang});
+      const ctl=new AbortController(); const to=setTimeout(()=>ctl.abort(),30000);
+      const r=await fetch("{% url 'admin:quiz_certificate_preview' %}",{method:"POST",headers:{"X-CSRFToken":csrf},body,credentials:"same-origin",signal:ctl.signal});
+      clearTimeout(to);
+      if(!r.ok) throw new Error("server "+r.status);
+      const blob=await r.blob(); if(!blob.size||blob.type.indexOf("pdf")<0) throw new Error("PDF kelmadi");
+      if(pdfUrl) URL.revokeObjectURL(pdfUrl); pdfUrl=URL.createObjectURL(blob);
+      fr.src=pdfUrl; op.href=pdfUrl; op.hidden=false;
+      st.textContent="PDF namunasi ("+lang.toUpperCase()+", "+((performance.now()-t0)/1000).toFixed(1)+" s)";
+      $("ce-preview").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(err){ st.textContent="PDF ochilmadi: "+(err.name==="AbortError"?"server javob bermadi (30 s)":err.message)+". Qayta bosib ko‘ring."; }
+    finally{ pdfBusy=false; btn.disabled=false; btn.textContent="PDF namunasini ko‘rish"; }
+  };
   window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; } });
 
   renderAll();
