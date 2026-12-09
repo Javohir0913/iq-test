@@ -2,6 +2,9 @@ from django.contrib import admin, messages
 from django.core.exceptions import ValidationError
 from django.db.models import Count, OuterRef, Q, Subquery
 from django.forms.models import BaseInlineFormSet
+import json
+
+from django.http import HttpResponse, HttpResponseBadRequest, JsonResponse
 from django.shortcuts import redirect
 from django.template.response import TemplateResponse
 from django.urls import path, reverse
@@ -13,6 +16,7 @@ from unfold.decorators import action, display
 from . import exports
 from .models import (
     Answer,
+    CertificateTemplate,
     Attempt,
     Difficulty,
     Option,
@@ -26,6 +30,7 @@ from .models import (
     validate_options,
 )
 from .stats import collect_stats
+from . import certificate as cert
 
 
 # --- Savollar -----------------------------------------------------------------
@@ -582,3 +587,75 @@ class TelegramAccountAdmin(ModelAdmin):
         if not obj.username:
             return "—"
         return format_html('<a href="https://t.me/{0}" target="_blank" rel="noopener">@{0}</a>', obj.username)
+
+
+# --- Sertifikat dizayni (vizual muharrir) ----------------------------------------
+
+
+@admin.register(CertificateTemplate)
+class CertificateTemplateAdmin(ModelAdmin):
+    """Ro‘yxat o‘rniga to‘g‘ridan-to‘g‘ri vizual muharrir ochiladi."""
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+    def get_urls(self):
+        view = self.admin_site.admin_view
+        return [
+            path("editor/", view(self.editor_view), name="quiz_certificate_editor"),
+            path("save/", view(self.save_view), name="quiz_certificate_save"),
+            path("preview/", view(self.preview_view), name="quiz_certificate_preview"),
+        ] + super().get_urls()
+
+    def changelist_view(self, request, extra_context=None):
+        return redirect(reverse("admin:quiz_certificate_editor"))
+
+    def change_view(self, request, object_id, form_url="", extra_context=None):
+        return redirect(reverse("admin:quiz_certificate_editor"))
+
+    def editor_view(self, request):
+        if not self.has_view_permission(request):
+            return redirect(reverse("admin:index"))
+        texts = {lang: cert.texts(lang) for lang in cert.LANGS}
+        context = {
+            **self.admin_site.each_context(request),
+            "title": "Sertifikat dizayni",
+            "layout": cert.current_layout(),
+            "default_layout": cert.default_layout(),
+            "builtin": {k: {"label": v["label"], "w": v["w"], "h": v["h"], "text": bool(v.get("text")), "size": v.get("size")} for k, v in cert.BUILTIN.items()},
+            "cert_texts": texts,
+            "sample": {k: v for k, v in cert.sample_result().items() if k != "finished_at"},
+            "page": {"w": cert.PAGE_W, "h": cert.PAGE_H},
+            "can_change": self.has_change_permission(request),
+        }
+        return TemplateResponse(request, "admin/quiz/certificate_editor.html", context)
+
+    def save_view(self, request):
+        if request.method != "POST" or not self.has_change_permission(request):
+            return HttpResponseBadRequest("ruxsat yo‘q")
+        try:
+            raw = json.loads(request.body or b"{}")
+        except ValueError:
+            return HttpResponseBadRequest("noto‘g‘ri JSON")
+        layout = cert.normalize_layout(raw.get("layout"))
+        tpl = CertificateTemplate.load()
+        tpl.layout = layout
+        tpl.save()
+        return JsonResponse({"ok": True, "layout": layout})
+
+    def preview_view(self, request):
+        if request.method != "POST":
+            return HttpResponseBadRequest("POST kerak")
+        try:
+            layout = json.loads(request.POST.get("layout") or "{}")
+        except ValueError:
+            return HttpResponseBadRequest("noto‘g‘ri JSON")
+        lang = request.POST.get("lang") if request.POST.get("lang") in cert.LANGS else "uz"
+        pdf = cert.render_certificate(cert.sample_result(lang), lang, layout=layout)
+        response = HttpResponse(pdf, content_type="application/pdf")
+        response["Content-Disposition"] = 'inline; filename="sertifikat-namuna.pdf"'
+        response["Cache-Control"] = "no-store"
+        return response

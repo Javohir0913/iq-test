@@ -1,0 +1,312 @@
+{% extends "admin/base_site.html" %}
+{% block breadcrumbs %}{% endblock %}
+{% block content %}
+<style>
+  .ce-wrap{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+  @media (max-width:1100px){.ce-wrap{grid-template-columns:1fr}}
+  .ce-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+  .ce-top h1{font-size:22px;font-weight:700;margin:0}
+  .ce-btn{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:10px;border:1px solid #D6D0C4;background:#fff;color:#1B2A41;font-weight:600;font-size:13px;cursor:pointer}
+  .ce-btn:hover{border-color:#1B2A41}
+  .ce-btn.primary{background:#E4572E;border-color:#E4572E;color:#fff}
+  .ce-btn.small{height:28px;padding:0 9px;font-size:12px;border-radius:8px}
+  .ce-btn:disabled{opacity:.5;cursor:default}
+  .ce-stage{background:#E9E6DF;border-radius:14px;padding:16px;overflow:hidden}
+  .ce-page{position:relative;transform-origin:0 0;background:#FBFAF7;box-shadow:0 10px 30px -12px rgba(27,42,65,.35);font-family:Inter,system-ui,sans-serif;color:#1B2A41;user-select:none}
+  .ce-frame{position:absolute;inset:28px;border:1px solid #D6D0C4;border-radius:18px;background:#F4F1EA;pointer-events:none}
+  .ce-frame::after{content:"";position:absolute;inset:14px;border:1px solid #D6D0C4;border-radius:14px;background:#fff}
+  .ce-el{position:absolute;cursor:grab;outline:1px dashed transparent;outline-offset:2px;border-radius:4px}
+  .ce-el:hover{outline-color:rgba(42,127,143,.55)}
+  .ce-el.sel{outline:2px solid #2A7F8F;outline-offset:3px;z-index:5}
+  .ce-el.drag{cursor:grabbing;opacity:.85}
+  .ce-tag{position:absolute;left:-2px;top:-19px;font:600 10px/16px Inter,sans-serif;background:#2A7F8F;color:#fff;padding:0 6px;border-radius:4px;white-space:nowrap;display:none}
+  .ce-el.sel .ce-tag{display:block}
+  .ce-guide{position:absolute;background:#E4572E;pointer-events:none;display:none;z-index:9}
+  .ce-panel{background:#fff;border:1px solid #E5E1D8;border-radius:14px;padding:14px;position:sticky;top:12px}
+  .dark .ce-panel{background:#1b2535;border-color:#2c384c}
+  .ce-panel h3{font-size:13px;font-weight:700;margin:14px 0 8px}
+  .ce-panel h3:first-child{margin-top:0}
+  .ce-list{display:flex;flex-direction:column;gap:2px;max-height:300px;overflow:auto;border:1px solid #EEE;border-radius:10px;padding:4px}
+  .ce-row{display:flex;align-items:center;gap:8px;padding:5px 6px;border-radius:8px;font-size:13px;cursor:pointer}
+  .ce-row:hover{background:#F4F1EA}
+  .ce-row.sel{background:#E6F1F3}
+  .ce-row.off .ce-name{opacity:.45;text-decoration:line-through}
+  .ce-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ce-pm{width:24px;height:24px;border-radius:7px;border:1px solid #D6D0C4;background:#fff;font-weight:700;font-size:15px;line-height:20px;cursor:pointer;color:#1B2A41}
+  .ce-pm.plus{background:#2A7F8F;border-color:#2A7F8F;color:#fff}
+  .ce-pm.del{color:#C9471F}
+  .ce-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .ce-field{display:flex;flex-direction:column;gap:3px;font-size:12px;color:#7A8291}
+  .ce-field input,.ce-field textarea,.ce-field select{border:1px solid #D6D0C4;border-radius:8px;padding:6px 8px;font-size:13px;color:#1B2A41;background:#fff;width:100%;box-sizing:border-box}
+  .ce-field textarea{min-height:52px;resize:vertical}
+  .ce-hint{font-size:11.5px;color:#7A8291;line-height:1.45;margin-top:6px}
+  .ce-langs{display:inline-flex;border:1px solid #D6D0C4;border-radius:10px;overflow:hidden}
+  .ce-langs button{border:0;background:#fff;padding:0 12px;height:34px;font-weight:600;font-size:12px;cursor:pointer;color:#7A8291}
+  .ce-langs button.on{background:#1B2A41;color:#fff}
+  .ce-toast{position:fixed;right:20px;bottom:20px;background:#1B2A41;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;opacity:0;transition:opacity .25s;z-index:99}
+  .ce-toast.on{opacity:1}
+  .ce-dirty{font-size:12px;color:#C9471F;font-weight:600}
+  .ce-preview{margin-top:16px;display:none}
+  .ce-preview iframe{width:100%;height:640px;border:1px solid #D6D0C4;border-radius:12px;background:#fff}
+</style>
+
+<div class="ce-top">
+  <h1>Sertifikat dizayni</h1>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+    <span id="ce-dirty" class="ce-dirty" hidden>Saqlanmagan o‘zgarishlar bor</span>
+    <div class="ce-langs" id="ce-langs"></div>
+    <button class="ce-btn" id="ce-undo" title="Ctrl+Z">↶ Ortga</button>
+    <button class="ce-btn" id="ce-reset">Standart dizayn</button>
+    <button class="ce-btn" id="ce-pdf">PDF namunasini ko‘rish</button>
+    {% if can_change %}<button class="ce-btn primary" id="ce-save">Saqlash</button>{% endif %}
+  </div>
+</div>
+
+<div class="ce-wrap">
+  <div>
+    <div class="ce-stage" id="ce-stage"><div class="ce-page" id="ce-page"><div class="ce-frame"></div><div class="ce-guide" id="gv"></div><div class="ce-guide" id="gh"></div></div></div>
+    <p class="ce-hint">Elementni sichqoncha (yoki barmoq) bilan surib joyini o‘zgartiring. Tanlangan elementni klaviatura strelkalari bilan 1 pt, Shift bilan 10 pt suring. Delete — yashirish. Sahifa o‘rtasiga va boshqa elementlarga yaqinlashganda avtomatik tekislanadi.</p>
+    <div class="ce-preview" id="ce-preview"><iframe name="ce-frame" title="PDF namunasi"></iframe></div>
+    <form id="ce-pdf-form" method="post" action="{% url 'admin:quiz_certificate_preview' %}" target="ce-frame" hidden>{% csrf_token %}<input name="layout"><input name="lang"></form>
+  </div>
+
+  <aside class="ce-panel">
+    <h3>Elementlar</h3>
+    <div class="ce-list" id="ce-list"></div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+      <button class="ce-btn small" id="ce-add-text">+ Matn</button>
+      <label class="ce-btn small" style="cursor:pointer">+ Rasm (logo, imzo, muhr)<input type="file" accept="image/png,image/jpeg,image/webp" id="ce-add-img" hidden></label>
+    </div>
+
+    <div id="ce-props"></div>
+
+    <h3>Asosiy rang</h3>
+    <div class="ce-grid"><label class="ce-field">Daraja va bezak rangi<input type="color" id="ce-accent"></label></div>
+  </aside>
+</div>
+<div class="ce-toast" id="ce-toast"></div>
+
+{{ layout|json_script:"ce-layout" }}
+{{ default_layout|json_script:"ce-default" }}
+{{ builtin|json_script:"ce-builtin" }}
+{{ cert_texts|json_script:"ce-texts" }}
+{{ sample|json_script:"ce-sample" }}
+{{ page|json_script:"ce-pagesize" }}
+
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const J=id=>JSON.parse($(id).textContent);
+  const B=J("ce-builtin"), T=J("ce-texts"), S=J("ce-sample"), P=J("ce-pagesize"), DEF=J("ce-default");
+  let L=J("ce-layout"), lang="uz", sel=null, dirty=false, scale=1;
+  const hist=[];
+  const page=$("ce-page"), stage=$("ce-stage");
+  page.style.width=P.w+"px"; page.style.height=P.h+"px";
+  const csrf=document.querySelector("#ce-pdf-form [name=csrfmiddlewaretoken]").value;
+  const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const clone=o=>JSON.parse(JSON.stringify(o));
+  const LBL={uz:"UZ",ru:"RU",en:"EN"};
+  const ACC=()=>L.accent||"#E4572E";
+
+  function snapshot(){hist.push(JSON.stringify(L)); if(hist.length>60) hist.shift();}
+  function setDirty(v=true){dirty=v; $("ce-dirty").hidden=!v;}
+  function toast(m){const t=$("ce-toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2200);}
+
+  function txt(el,key){const own=(el.text&&el.text[lang]||"").trim(); return own||T[lang][key];}
+  function label(el){
+    if(B[el.type]) return B[el.type].label;
+    if(el.type==="text"){const v=(el.text&&(el.text[lang]||el.text.uz)||"").trim(); return "Matn: "+(v||"(bo‘sh)");}
+    return "Rasm";
+  }
+  function dims(el){
+    if(B[el.type]){let {w,h}=B[el.type]; if(el.size&&B[el.type].size){h=el.size*1.1;} return {w,h};}
+    if(el.type==="text") return {w:el.w||300,h:(el.size||14)*1.25};
+    return {w:el.w,h:el.h};
+  }
+  const lvl=()=>S.level&&S.level["name_"+lang]||"—";
+  const statBox=(lab,val,hi)=>`<div style="width:170px;height:66px;box-sizing:border-box;border-radius:14px;border:1px solid ${hi?ACC():"#D6D0C4"};background:${hi?ACC():"#F4F1EA"};padding:13px 16px;color:${hi?"#fff":"#1B2A41"}"><div style="font:500 9.5px Inter;letter-spacing:.02em;opacity:${hi?1:.75};text-transform:uppercase">${esc(lab)}</div><div style="font:700 24px/1 Inter;margin-top:10px">${esc(val)}</div></div>`;
+  const info=(lab,val)=>`<div style="width:180px"><div style="font:500 9.5px Inter;color:#7A8291;text-transform:uppercase">${esc(lab)}</div><div style="font:600 13px Inter;margin-top:7px">${esc(val)}</div></div>`;
+  const starPts=(cx,cy,ro,ri,n)=>{let p=[];for(let i=0;i<n*2;i++){const r=i%2?ri:ro,a=(-90+i*180/n)*Math.PI/180;p.push((cx+r*Math.cos(a)).toFixed(1)+","+(cy+r*Math.sin(a)).toFixed(1));}return p.join(" ");};
+
+  function html(el){
+    const t=T[lang];
+    switch(el.type){
+      case "brand": return `<div style="display:flex;align-items:center;gap:10px;height:26px;white-space:nowrap"><span style="width:26px;height:26px;border-radius:7px;background:#1B2A41;color:#fff;display:grid;place-items:center;font:700 15px Inter">?</span><span style="font:600 10.5px Inter">${esc(txt(el,"brand"))}</span></div>`;
+      case "title": return `<div style="font:700 ${el.size||40}px/1.1 Inter;white-space:nowrap">${esc(txt(el,"title"))}</div>`;
+      case "subtitle": return `<div style="font:400 ${el.size||13}px/1.2 Inter;color:#7A8291;white-space:nowrap">${esc(txt(el,"subtitle"))}</div>`;
+      case "recipient": return `<div style="width:538px"><div style="font:500 11px Inter;color:#7A8291;text-transform:uppercase;white-space:nowrap">${esc(txt(el,"awarded_to"))}</div><div style="font:700 34px/1 Inter;margin-top:20px">${esc(S.full_name)}</div><div style="height:1px;background:#D6D0C4;margin-top:14px"></div></div>`;
+      case "score": return statBox(t.score,`${S.total_score} / ${S.max_score}`);
+      case "percent": return statBox(t.percent,`${Math.round(S.percent)}%`);
+      case "level": return statBox(t.level,lvl(),true);
+      case "categories": return `<div style="width:538px;display:flex;gap:22px">${(S.categories||[]).map(c=>`<div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;font:500 9.5px Inter;gap:4px"><span style="overflow:hidden;white-space:nowrap;text-overflow:ellipsis">${esc(c["name_"+lang])}</span><b style="font-weight:600">${c.percent}%</b></div><div style="height:4px;border-radius:2px;background:#F4F1EA;margin-top:10px"><div style="height:4px;border-radius:2px;background:#2A7F8F;width:${c.percent}%"></div></div></div>`).join("")}</div>`;
+      case "date": return info(t.date,new Date().toLocaleDateString(lang==="en"?"en-GB":lang==="ru"?"ru-RU":"uz-UZ"));
+      case "answered": return info(t.answered,`${S.answered_count} / ${S.total_questions}`);
+      case "code": return info(t.certificate_id,S.verify_code);
+      case "qr": { let cells=""; let seed=7; for(let y=0;y<21;y++)for(let x=0;x<21;x++){seed=(seed*1103515245+12345)&0x7fffffff; const fin=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13); const on=fin?((x%6===0||y%6===0||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)||x===20||y===20)&&!(x>13&&x<14)):(seed%3===0); if(on) cells+=`<rect x="${x}" y="${y}" width="1" height="1"/>`;}
+        return `<div style="position:relative;width:92px;height:92px"><div style="position:absolute;right:-6px;bottom:100%;margin-bottom:6px;width:120px;text-align:right;font:500 7.5px/10px Inter;color:#7A8291">${esc(t.scan_to_verify)}</div><div style="position:absolute;inset:-6px;border:1px solid #D6D0C4;border-radius:10px;background:#fff"></div><svg viewBox="0 0 21 21" width="92" height="92" style="position:relative" fill="#1B2A41">${cells}</svg></div>`; }
+      case "footer": return `<div style="font:400 ${el.size||8.5}px Inter;color:#7A8291;white-space:nowrap">${esc(txt(el,"footer").replace("{count}",S.total_questions))}</div>`;
+      case "decor_stars": return `<svg width="125" height="90" viewBox="0 0 125 90"><polygon points="${starPts(60,26,20,8,4)}" fill="#1B2A41"/><polygon points="${starPts(102,54,13,6,5)}" fill="#9AB3C2"/><polygon points="24,57.3 13,76.3 35,76.3" fill="#2A7F8F"/></svg>`;
+      case "decor_circle": return `<svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="25.2" fill="none" stroke="#9AB3C2" stroke-width="1.5"/><circle cx="26" cy="26" r="6" fill="${ACC()}"/></svg>`;
+      case "text": { const v=((el.text&&(el.text[lang]||el.text.uz))||"").trim()||"Matn yozing…"; const filled=v.replace(/\{name\}/g,S.full_name).replace(/\{score\}/g,S.total_score).replace(/\{max\}/g,S.max_score).replace(/\{percent\}/g,Math.round(S.percent)).replace(/\{level\}/g,lvl()).replace(/\{code\}/g,S.verify_code).replace(/\{date\}/g,new Date().toLocaleDateString());
+        return `<div style="width:${el.w||300}px;font:${el.bold?700:400} ${el.size||14}px/1.25 Inter;color:${el.color||"#1B2A41"};text-align:${el.align||"left"};white-space:pre-wrap;word-break:break-word">${esc(filled)}</div>`; }
+      case "image": return `<img src="${el.src}" style="width:${el.w}px;height:${el.h}px;object-fit:contain;opacity:${el.opacity??1};display:block" draggable="false" alt="">`;
+    }
+    return "";
+  }
+
+  function renderPage(){
+    page.querySelectorAll(".ce-el").forEach(n=>n.remove());
+    L.elements.forEach(el=>{
+      if(!el.visible) return;
+      const d=document.createElement("div");
+      d.className="ce-el"+(sel===el.id?" sel":""); d.dataset.id=el.id;
+      d.style.left=el.x+"px"; d.style.top=el.y+"px";
+      d.innerHTML=html(el)+`<span class="ce-tag">${esc(label(el))}</span>`;
+      d.addEventListener("pointerdown",e=>startDrag(e,el,d));
+      page.appendChild(d);
+    });
+  }
+
+  function renderList(){
+    const box=$("ce-list"); box.innerHTML="";
+    L.elements.forEach(el=>{
+      const r=document.createElement("div");
+      r.className="ce-row"+(sel===el.id?" sel":"")+(el.visible?"":" off");
+      const custom=!B[el.type];
+      r.innerHTML=`<span class="ce-name">${esc(label(el))}</span>`+
+        (el.visible?`<button class="ce-pm" title="Sertifikatdan olib tashlash">−</button>`:`<button class="ce-pm plus" title="Sertifikatga qo‘shish">+</button>`)+
+        (custom?`<button class="ce-pm del" title="Butunlay o‘chirish">✕</button>`:"");
+      r.addEventListener("click",e=>{
+        if(e.target.classList.contains("del")){ if(!confirmDelete(el)) return; snapshot(); L.elements=L.elements.filter(x=>x!==el); if(sel===el.id) sel=null; change(); return; }
+        if(e.target.classList.contains("ce-pm")){ snapshot(); el.visible=!el.visible; if(el.visible) sel=el.id; change(); return; }
+        sel=el.id; if(!el.visible){} renderAll();
+      });
+      box.appendChild(r);
+    });
+  }
+  function confirmDelete(el){ return window.confirm(`«${label(el)}» butunlay o‘chirilsinmi?`); }
+
+  function field(lab,inner){return `<label class="ce-field">${lab}${inner}</label>`;}
+  function renderProps(){
+    const box=$("ce-props"); const el=L.elements.find(x=>x.id===sel);
+    if(!el){box.innerHTML=`<h3>Tanlangan element</h3><p class="ce-hint">Sertifikatdagi elementni bosing yoki ro‘yxatdan tanlang.</p>`;return;}
+    let h=`<h3>${esc(label(el))}</h3><div class="ce-grid">`+
+      field("X (chapdan, pt)",`<input type="number" step="1" data-k="x" value="${el.x}">`)+
+      field("Y (yuqoridan, pt)",`<input type="number" step="1" data-k="y" value="${el.y}">`)+`</div>`;
+    h+=`<div style="display:flex;gap:6px;margin-top:8px"><button class="ce-btn small" data-act="cx">Gorizontal markazga</button><button class="ce-btn small" data-act="reset1">Joyini tiklash</button></div>`;
+    const hasText=el.type==="text"||(B[el.type]&&B[el.type].text);
+    if(hasText){
+      const key={brand:"brand",title:"title",subtitle:"subtitle",recipient:"awarded_to",footer:"footer"}[el.type];
+      h+=`<h3>Matn</h3>`;
+      ["uz","ru","en"].forEach(lg=>{ h+=field(LBL[lg]+(key?` <span style="opacity:.7">(bo‘sh = standart)</span>`:""),`<textarea data-t="${lg}" placeholder="${esc(key?T[lg][key]:"")}">${esc(el.text&&el.text[lg]||"")}</textarea>`); });
+      if(el.type==="text") h+=`<p class="ce-hint">O‘zgaruvchilar: {name} — ism, {score}, {max}, {percent}, {level}, {date}, {code}.</p>`;
+    }
+    if(el.size!==undefined||el.type==="text"){ h+=`<div class="ce-grid" style="margin-top:8px">`+field("Shrift o‘lchami",`<input type="number" min="6" max="80" step="0.5" data-k="size" value="${el.size}">`);
+      if(el.type==="text") h+=field("Rang",`<input type="color" data-k="color" value="${el.color||"#1B2A41"}">`);
+      h+=`</div>`; }
+    if(el.type==="text"){
+      h+=`<div class="ce-grid" style="margin-top:8px">`+field("Kenglik (pt)",`<input type="number" min="20" step="5" data-k="w" value="${el.w}">`)+
+        field("Tekislash",`<select data-k="align">${[["left","Chap"],["center","Markaz"],["right","O‘ng"]].map(([v,n])=>`<option value="${v}" ${el.align===v?"selected":""}>${n}</option>`).join("")}</select>`)+`</div>`+
+        `<label class="ce-field" style="flex-direction:row;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" data-k="bold" ${el.bold?"checked":""} style="width:auto"> Qalin</label>`;
+    }
+    if(el.type==="image"){
+      h+=`<div class="ce-grid" style="margin-top:8px">`+field("Kenglik (pt)",`<input type="number" min="10" step="1" data-k="w" value="${el.w}">`)+field("Balandlik (pt)",`<input type="number" min="10" step="1" data-k="h" value="${el.h}">`)+`</div>`+
+        field("Shaffoflik",`<input type="range" min="0.1" max="1" step="0.05" data-k="opacity" value="${el.opacity??1}">`)+
+        `<label class="ce-btn small" style="margin-top:8px;cursor:pointer">Rasmni almashtirish<input type="file" accept="image/png,image/jpeg,image/webp" data-act="replace" hidden></label>`;
+    }
+    box.innerHTML=h;
+    box.querySelectorAll("[data-k]").forEach(inp=>{
+      inp.addEventListener("focus",()=>snapshot(),{once:true});
+      inp.addEventListener("input",()=>{ const k=inp.dataset.k; let v=inp.type==="checkbox"?inp.checked:inp.value; if(inp.type==="number"||inp.type==="range") v=parseFloat(v)||0; el[k]=v; change(false); });
+    });
+    box.querySelectorAll("[data-t]").forEach(inp=>{
+      inp.addEventListener("focus",()=>snapshot(),{once:true});
+      inp.addEventListener("input",()=>{ el.text=el.text||{}; el.text[inp.dataset.t]=inp.value; change(false); renderList(); });
+    });
+    box.querySelector("[data-act=cx]").onclick=()=>{snapshot(); el.x=Math.round((P.w-dims(el).w)/2); change();};
+    box.querySelector("[data-act=reset1]").onclick=()=>{snapshot(); const d=B[el.type]; if(d){el.x=DEF.elements.find(e=>e.id===el.id).x; el.y=DEF.elements.find(e=>e.id===el.id).y;} change();};
+    const rep=box.querySelector("[data-act=replace]"); if(rep) rep.onchange=()=>readImage(rep.files[0],(src,w,h)=>{snapshot(); el.src=src; change();});
+  }
+
+  function renderAll(){ renderPage(); renderList(); renderProps(); $("ce-accent").value=ACC(); fit(); }
+  function change(full=true){ setDirty(true); if(full) renderAll(); else { renderPage(); } }
+
+  function fit(){ const avail=stage.clientWidth-32; scale=Math.min(1.4,avail/P.w); page.style.transform=`scale(${scale})`; stage.style.height=(P.h*scale+32)+"px"; }
+  window.addEventListener("resize",fit);
+
+  // --- surish ---
+  function startDrag(e,el,node){
+    if(e.button!==undefined&&e.button!==0) return;
+    e.preventDefault(); sel=el.id; snapshot();
+    page.querySelectorAll(".ce-el.sel").forEach(n=>n.classList.remove("sel")); node.classList.add("sel","drag");
+    const sx=e.clientX, sy=e.clientY, ox=el.x, oy=el.y, {w,h}=dims(el);
+    const others=L.elements.filter(o=>o.visible&&o!==el).map(o=>({x:o.x,y:o.y,...dims(o)}));
+    const gv=$("gv"), gh=$("gh"); let moved=false;
+    node.setPointerCapture(e.pointerId);
+    const move=ev=>{
+      moved=true;
+      let nx=ox+(ev.clientX-sx)/scale, ny=oy+(ev.clientY-sy)/scale;
+      let snapX=null, snapY=null; const th=5/scale+2;
+      const xs=[[P.w/2-w/2,P.w/2],[84,84]]; others.forEach(o=>{xs.push([o.x,o.x]); xs.push([o.x+o.w-w,o.x+o.w]);});
+      const ys=[[P.h/2-h/2,P.h/2]]; others.forEach(o=>{ys.push([o.y,o.y]); ys.push([o.y+o.h-h,o.y+o.h]);});
+      for(const [v,line] of xs) if(Math.abs(nx-v)<th){nx=v; snapX=line; break;}
+      for(const [v,line] of ys) if(Math.abs(ny-v)<th){ny=v; snapY=line; break;}
+      el.x=Math.round(nx); el.y=Math.round(ny);
+      node.style.left=el.x+"px"; node.style.top=el.y+"px";
+      gv.style.display=snapX===null?"none":"block"; gv.style.left=snapX+"px"; gv.style.top=0; gv.style.width="1px"; gv.style.height=P.h+"px";
+      gh.style.display=snapY===null?"none":"block"; gh.style.top=snapY+"px"; gh.style.left=0; gh.style.height="1px"; gh.style.width=P.w+"px";
+    };
+    const up=()=>{ node.removeEventListener("pointermove",move); node.removeEventListener("pointerup",up); node.removeEventListener("pointercancel",up);
+      gv.style.display=gh.style.display="none"; node.classList.remove("drag");
+      if(moved) setDirty(true); else hist.pop();
+      renderList(); renderProps(); };
+    node.addEventListener("pointermove",move); node.addEventListener("pointerup",up); node.addEventListener("pointercancel",up);
+  }
+  page.addEventListener("pointerdown",e=>{ if(e.target===page||e.target.classList.contains("ce-frame")){ sel=null; renderAll(); } });
+
+  document.addEventListener("keydown",e=>{
+    const tag=(e.target.tagName||"").toLowerCase(); if(tag==="input"||tag==="textarea"||tag==="select") return;
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="z"){ e.preventDefault(); undo(); return; }
+    if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="s"){ e.preventDefault(); save(); return; }
+    const el=L.elements.find(x=>x.id===sel); if(!el) return;
+    const step=e.shiftKey?10:1; const mv={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+    if(mv){ e.preventDefault(); snapshot(); el.x+=mv[0]; el.y+=mv[1]; change(); }
+    if(e.key==="Delete"||e.key==="Backspace"){ e.preventDefault(); snapshot(); el.visible=false; change(); }
+  });
+
+  function undo(){ if(!hist.length){toast("Ortga qaytadigan narsa yo‘q");return;} L=JSON.parse(hist.pop()); if(sel&&!L.elements.find(x=>x.id===sel)) sel=null; change(); }
+  $("ce-undo").onclick=undo;
+
+  // --- qo‘shish ---
+  const uid=p=>p+"_"+Math.random().toString(36).slice(2,8);
+  $("ce-add-text").onclick=()=>{ snapshot(); const el={id:uid("text"),type:"text",x:84,y:450,visible:true,text:{uz:"Yangi matn",ru:"",en:""},size:14,bold:false,color:"#1B2A41",align:"left",w:300}; L.elements.push(el); sel=el.id; change(); };
+  function readImage(file,cb){
+    if(!file) return; if(file.size>700000){ alert("Rasm 700 KB dan katta. Kichikroq rasm tanlang (PNG, fon shaffof bo‘lsa yaxshi)."); return; }
+    const r=new FileReader(); r.onload=()=>{ const img=new Image(); img.onload=()=>{ const ratio=img.height/img.width; const w=Math.min(160,img.width); cb(r.result,w,Math.round(w*ratio)); }; img.src=r.result; }; r.readAsDataURL(file);
+  }
+  $("ce-add-img").onchange=e=>{ readImage(e.target.files[0],(src,w,h)=>{ snapshot(); const el={id:uid("image"),type:"image",x:Math.round(P.w/2-w/2),y:Math.round(P.h/2-h/2),w,h,visible:true,src,opacity:1}; L.elements.push(el); sel=el.id; change(); }); e.target.value=""; };
+  $("ce-accent").addEventListener("input",e=>{ L.accent=e.target.value; change(false); });
+  $("ce-accent").addEventListener("focus",()=>snapshot());
+
+  $("ce-reset").onclick=()=>{ if(!confirm("Standart dizaynga qaytarilsinmi? Qo‘shilgan matn va rasmlar o‘chadi (saqlamaguningizcha hech narsa yo‘qolmaydi).")) return; snapshot(); L=clone(DEF); sel=null; change(); };
+
+  // --- til ---
+  ["uz","ru","en"].forEach(lg=>{ const b=document.createElement("button"); b.textContent=LBL[lg]; b.type="button"; b.onclick=()=>{lang=lg; document.querySelectorAll("#ce-langs button").forEach(x=>x.classList.toggle("on",x===b)); renderAll();}; if(lg===lang) b.classList.add("on"); $("ce-langs").appendChild(b); });
+
+  // --- saqlash va PDF ---
+  async function save(){
+    const btn=$("ce-save"); if(!btn) return; btn.disabled=true;
+    try{
+      const r=await fetch("{% url 'admin:quiz_certificate_save' %}",{method:"POST",headers:{"Content-Type":"application/json","X-CSRFToken":csrf},body:JSON.stringify({layout:L}),credentials:"same-origin"});
+      if(!r.ok) throw new Error(await r.text());
+      const d=await r.json(); L=d.layout; setDirty(false); renderAll(); toast("Saqlandi. Yangi sertifikatlar shu dizaynda chiqadi.");
+    }catch(err){ alert("Saqlab bo‘lmadi: "+err.message); } finally{ btn.disabled=false; }
+  }
+  if($("ce-save")) $("ce-save").onclick=save;
+  $("ce-pdf").onclick=()=>{ const f=$("ce-pdf-form"); f.elements.namedItem("layout").value=JSON.stringify(L); f.elements.namedItem("lang").value=lang; $("ce-preview").style.display="block"; f.submit(); setTimeout(()=>$("ce-preview").scrollIntoView({behavior:"smooth"}),150); };
+  window.addEventListener("beforeunload",e=>{ if(dirty){ e.preventDefault(); e.returnValue=""; } });
+
+  renderAll();
+})();
+</script>
+{% endblock %}

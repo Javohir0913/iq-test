@@ -504,3 +504,26 @@ class TelegramAccount(models.Model):
     @property
     def full_name(self):
         return " ".join(filter(None, [self.first_name, self.last_name])).strip()
+
+
+class CertificateTemplate(models.Model):
+    """Yagona yozuv (singleton): sertifikat maketi — admin panelda sichqoncha bilan tahrirlanadi."""
+
+    layout = models.JSONField("maket", default=dict, blank=True)
+    updated_at = models.DateTimeField("o‘zgartirilgan", auto_now=True)
+
+    class Meta:
+        verbose_name = "sertifikat dizayni"
+        verbose_name_plural = "sertifikat dizayni"
+
+    def __str__(self):
+        return "Sertifikat dizayni"
+
+    def save(self, *args, **kwargs):
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def load(cls):
+        obj, _ = cls.objects.get_or_create(pk=1)
+        return obj
