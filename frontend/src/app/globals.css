@@ -336,16 +336,28 @@ main#main {
 
 /* ---------- Qish: tugmalar ustidagi qor qatlami ---------- */
 html[data-season="winter"] .snowcap::before {
+  /* Tugma ustida yumshoq qor yostig‘i: tekis qatlam + har xil o‘lchamdagi do‘mboqlar */
   content: "";
   position: absolute;
-  left: -3px;
-  right: -3px;
-  top: -7px;
-  height: 14px;
+  left: 3px;
+  right: 3px;
+  top: -6px;
+  height: 11px;
   pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 14' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 9C4 3 12 2 20 4s14-3 24-2 12 3 22 2 16-4 26-2 10 3 20 2 16-4 28-2 14 3 22 2 14-3 22-1 10 4 16 6v3c-4 1-8 2-10 0-3 2-7 3-9 0-5 2-12 2-18 1-6 1-14 1-22 0-3 3-6 4-8 1-8 1-18 1-26 0-6 1-12 1-18 0-2 3-6 4-8 0-6 1-12 1-16-1-4 1-8 1-10-3Z'/%3E%3C/svg%3E")
-    repeat-x left center / 130px 100%;
-  filter: drop-shadow(0 1px 1px rgb(14 34 56 / 0.25));
+  border-radius: 7px 7px 4px 4px;
+  background:
+    radial-gradient(ellipse 11px 6px at 50% 100%, #fff 96%, transparent 100%) 0 0 / 29px 7px repeat-x,
+    radial-gradient(ellipse 7px 4px at 50% 100%, #fff 96%, transparent 100%) 11px 3px / 17px 7px repeat-x,
+    linear-gradient(#fff, #f1f7fc) 0 6px / 100% 5px no-repeat;
+  filter: drop-shadow(0 1.5px 0 rgb(150 180 210 / 0.55)) drop-shadow(0 2px 3px rgb(14 34 56 / 0.18));
+}
+/* Qor ustidan tomib turgan kichik muz sumalaklari */
+html[data-season="winter"] .snowcap {
+  --icicle: url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2760%27 height=%2710%27%3E%3Cpath fill=%27%23eaf4fb%27 d=%27M8 0h5l-2.5 7zM31 0h4l-2 5zM47 0h6l-3 9z%27/%3E%3C/svg%3E");
+  background-image: var(--icicle);
+  background-repeat: repeat-x;
+  background-position: 6px 0;
+  background-size: 60px 9px;
 }
 /* Qor ustida yaltiraydigan uchqun — kursor tugmaga kelganda */
 html[data-season="winter"] .snowcap::after {

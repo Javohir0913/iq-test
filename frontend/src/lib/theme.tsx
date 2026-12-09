@@ -23,6 +23,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [choice, setChoiceState] = useState<ThemeChoice>("system");
   const [external, setExternal] = useState<"light" | "dark" | null>(null);
   const [sysDark, setSysDark] = useState(false);
+  // localStorage o‘qilmaguncha <html> sinfiga tegmaymiz (aks holda sahifa avval oqarib, keyin qorayadi)
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     try {
@@ -35,6 +37,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     const onChange = (e: MediaQueryListEvent) => setSysDark(e.matches);
     mq.addEventListener("change", onChange);
+    setReady(true);
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
@@ -43,6 +46,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   const mounted = useRef(false);
   useEffect(() => {
+    if (!ready) return;
     const root = document.documentElement;
     // Birinchi yuklanishda emas, faqat almashtirilganda silliq o‘tish
     const animate = mounted.current && root.classList.contains("dark") !== (resolved === "dark");
@@ -53,7 +57,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     }
     root.classList.toggle("dark", resolved === "dark");
     root.style.colorScheme = resolved;
-  }, [resolved]);
+  }, [resolved, ready]);
 
   const setChoice = useCallback((c: ThemeChoice) => {
     setChoiceState(c);
