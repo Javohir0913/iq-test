@@ -1,24 +1,24 @@
 import type { Metadata, Viewport } from "next";
-import { cookies } from "next/headers";
 import "./globals.css";
 import { I18nProvider } from "@/i18n";
-import { LANG_COOKIE, toLang, translate, type Lang } from "@/i18n/core";
+import { translate } from "@/i18n/core";
 import { ThemeProvider } from "@/lib/theme";
 import { themeInitScript } from "@/lib/themeScript";
 import { AuthProvider } from "@/lib/auth";
 import { TelegramProvider } from "@/lib/telegram";
 import { currentSeason } from "@/lib/season";
 import { Snowfall } from "@/components/Snowfall";
-
-async function getLang(): Promise<Lang> {
-  return toLang((await cookies()).get(LANG_COOKIE)?.value);
-}
+import { SiteFooter } from "@/components/SiteFooter";
+import { CookieConsent } from "@/components/CookieConsent";
+import { serverLang as getLang } from "@/lib/serverApi";
+import { consentInitScript } from "@/lib/consent";
+import { SITE_URL, adsenseClient, pageMetadata } from "@/lib/site";
 
 export async function generateMetadata(): Promise<Metadata> {
   const lang = await getLang();
   return {
-    title: translate(lang, "meta.title"),
-    description: translate(lang, "meta.description"),
+    metadataBase: new URL(SITE_URL),
+    ...pageMetadata(lang, "/", translate(lang, "meta.title"), translate(lang, "meta.description")),
     applicationName: translate(lang, "common.brand"),
     icons: { icon: "/icon.svg" },
   };
@@ -39,10 +39,28 @@ export function generateViewport(): Viewport {
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
+  const adsClient = adsenseClient();
   return (
     <html lang={lang} data-season={currentSeason() ?? undefined} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        {/* Cookie roziligi (Consent Mode v2): reklama skriptidan oldin, standart holat – rad etilgan */}
+        <script dangerouslySetInnerHTML={{ __html: consentInitScript }} />
+        {/*
+          TODO(AdSense): publisher ID hali yo‘q. Serverdagi .env fayliga ADSENSE_CLIENT=ca-pub-XXXXXXXXXXXXXXXX
+          (haqiqiy 16 raqamli ID) yozilgach, quyidagi tasdiqlash skripti avtomatik qo‘shiladi – kodni o‘zgartirish shart emas:
+          <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossOrigin="anonymous"></script>
+        */}
+        {adsClient && (
+          <>
+            <meta name="google-adsense-account" content={adsClient} />
+            <script
+              async
+              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`}
+              crossOrigin="anonymous"
+            />
+          </>
+        )}
         <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         {lang === "ru" && (
           <link rel="preload" href="/fonts/inter-cyrillic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
@@ -54,6 +72,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <TelegramProvider>
               <AuthProvider>
                 {children}
+                <SiteFooter />
+                <CookieConsent />
                 {currentSeason() === "winter" && <Snowfall />}
               </AuthProvider>
             </TelegramProvider>

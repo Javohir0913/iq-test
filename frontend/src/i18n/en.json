@@ -71,7 +71,7 @@
     "final_title": "Ready?",
     "final_text": "Find a quiet place, set aside {minutes} minutes and begin.",
     "winter_puzzle": "Winter puzzle: which crystal comes next?",
-    "disclaimer": "The result is given as a score, a percentage and a level. The test is not normed, so it does not produce an IQ number.",
+    "disclaimer": "The result is given as a score, a percentage and a level. The test is not normed, so it does not produce an IQ number. It is intended for education and entertainment and is not a clinical diagnosis.",
     "footer": "© {year} Logic test",
     "wp": {
       "pick": "Find the rule and pick an answer.",
@@ -83,6 +83,100 @@
       "best": "Best: {n}",
       "next": "Another one",
       "real": "Take the real test"
+    },
+    "guide": {
+      "title": "A short guide to the test",
+      "intro": "What the questions look like, how your result is calculated and how to read it — and what the test honestly cannot tell you.",
+      "sections": [
+        {
+          "h": "What kind of test is this?",
+          "p": [
+            "Logic test is a non-verbal reasoning test. Almost nothing in it depends on vocabulary, school knowledge or the language you speak: every task is a small visual or numerical puzzle with a hidden rule. Your job is to discover the rule and choose the option that continues it.",
+            "Tasks of this kind are often called matrix or abstract-reasoning problems. Psychologists associate them with fluid reasoning — the ability to solve unfamiliar problems without relying on what you have memorised. This is why the same question set works equally well in Uzbek, Russian and English."
+          ]
+        },
+        {
+          "h": "The three areas",
+          "p": [
+            "Every question belongs to one of three areas, and your result is broken down across them so you can see where you are strongest."
+          ],
+          "ul": [
+            "Numerical logic — sequences and tables of numbers. You look for the operation that links one number to the next: a constant difference, a ratio, alternating steps or a combination of two rules.",
+            "Patterns and sequences — grids of shapes that change from cell to cell. A typical rule changes one feature along a row and another down a column, so you have to keep track of both at once.",
+            "Spatial thinking — shapes that are rotated, mirrored, folded or assembled from parts. These questions reward the ability to turn an object around in your head."
+          ]
+        },
+        {
+          "h": "How the score is calculated",
+          "p": [
+            "Each question has six options and you choose exactly one. Scoring is not simply right or wrong: every option carries a number of points that reflects how close its logic is to the full rule, and the best answer earns the most. A question left unanswered earns nothing, so a considered guess is always better than a blank.",
+            "Your points are added up and divided by the maximum possible for that attempt, which gives a percentage. The percentage is then mapped to a level with a short description. You also see the time you spent and how many questions you answered.",
+            "All scoring happens on the server after you finish. Correct answers and point values are never sent to your browser during the test, so the result cannot be peeked at or adjusted."
+          ]
+        },
+        {
+          "h": "Stages, time limits and certificates",
+          "p": [
+            "The test is split into stages of increasing length and difficulty. In every stage the questions are drawn at random from a larger bank, so two attempts are rarely identical. Each stage has its own time limit; the timer runs on the server, and if the page reloads or the connection drops you continue from where you stopped.",
+            "The final stage awards a PDF certificate with your name, score and level. Every certificate carries a QR code and a verification code, and anyone can check it on the verification page — the details shown there come directly from our server, not from the PDF."
+          ]
+        },
+        {
+          "h": "What the result does — and does not — mean",
+          "p": [
+            "Your result describes how you performed on this particular set of puzzles on this particular day. It is given as a score, a percentage and a level. It is deliberately not expressed as an IQ number: a real IQ score requires a test that has been standardised on a large representative sample and is administered under controlled conditions by a qualified specialist. This test has not been normed in that way.",
+            "Treat the result as feedback and entertainment, not as a measure of your worth or potential. It is not a clinical assessment or a diagnosis, and it should not be used for hiring, admissions, medical or legal decisions. Sleep, stress, distractions and simple familiarity with this type of puzzle all move the result noticeably."
+          ]
+        },
+        {
+          "h": "Tips for a fair attempt",
+          "ul": [
+            "Choose a quiet place and a time when you are rested. Tiredness affects reasoning tasks more than most people expect.",
+            "Use a screen large enough to see the figures clearly, and turn off notifications for the duration.",
+            "Look for the simplest rule first. If a rule explains every row and every column, it is almost certainly the intended one.",
+            "Eliminate options. Removing two or three clearly wrong answers often reveals the rule you were missing.",
+            "Do not get stuck. You can move freely between questions and change answers, so mark a hard one and return to it at the end.",
+            "Keep an eye on the timer, and answer everything — a blank earns zero."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "items": [
+        {
+          "q": "Is this a real IQ test?",
+          "a": "No. It uses the same kind of non-verbal reasoning puzzles found in many intelligence tests, but it has not been standardised on a representative sample, so it does not produce an IQ number. You receive a score, a percentage and a level."
+        },
+        {
+          "q": "Is the test free?",
+          "a": "Yes. Taking the test, viewing your result and downloading a certificate are free of charge. The site may show advertising to cover its running costs."
+        },
+        {
+          "q": "Why do I need to sign in with Telegram?",
+          "a": "Signing in links your attempts to one account, so your results are available from any device and each certificate is tied to a single verified participant. We receive only basic profile details from Telegram and never your password or messages."
+        },
+        {
+          "q": "How long does it take?",
+          "a": "It depends on the stage: the shortest takes roughly ten minutes and the longest under half an hour. The exact number of questions and the time limit are shown before you start."
+        },
+        {
+          "q": "Can I retake the test?",
+          "a": "Yes. Questions are selected at random from a larger bank for every attempt, so a retake is a new set of puzzles. Your earlier results stay in your account."
+        },
+        {
+          "q": "Will I see the correct answers afterwards?",
+          "a": "No. To keep the question bank fair for everyone, correct answers and per-option points are not published. You see your total, your percentage, your level and a breakdown by area."
+        },
+        {
+          "q": "How can someone check that my certificate is genuine?",
+          "a": "Every certificate has a QR code and a short verification code. Scanning the code or entering it on the verification page shows the name, score, level and date stored on our server. If they differ from the PDF, the document has been altered."
+        },
+        {
+          "q": "Can I improve my result?",
+          "a": "Practice helps: once you recognise common rule types — progressions, rotations, feature combinations — you spot them faster. That improvement reflects familiarity with the puzzle format as much as any change in underlying ability, which is one more reason not to read the result as a fixed measure."
+        }
+      ]
     }
   },
   "start": {
@@ -280,5 +374,261 @@
       "friends_required": "Invite friends to unlock this stage.",
       "stage_not_found": "This stage is not available right now."
     }
+  },
+  "footer": {
+    "nav": "Site information",
+    "about": "About",
+    "contact": "Contact",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "verify": "Verify a certificate",
+    "cookies": "Cookie settings",
+    "disclaimer": "Logic test is an educational and entertainment tool. Results are not an IQ score, a clinical assessment or a psychological diagnosis."
+  },
+  "consent": {
+    "title": "Cookies and privacy",
+    "text": "We use essential storage to keep the site working (language, theme, your test session). With your permission, cookies may also be used by our advertising partners, including Google, to show and personalise ads.",
+    "more": "Privacy Policy",
+    "accept": "Accept all",
+    "reject": "Essential only"
+  },
+  "ads": {
+    "label": "Advertisement"
+  },
+  "about": {
+    "title": "About Logic test",
+    "description": "What Logic test is, who it is for, how its questions and scoring work, and why results are for education and entertainment rather than diagnosis.",
+    "intro": "Logic test is a free online logical-reasoning test available in Uzbek, Russian and English. It offers a set of visual and numerical puzzles, a transparent result and a verifiable certificate — without pretending to be something it is not.",
+    "sections": [
+      {
+        "h": "What the site is",
+        "p": [
+          "The site hosts a timed, non-verbal reasoning test. Each attempt consists of puzzles from three areas — numerical logic, patterns and sequences, and spatial thinking — drawn at random from a question bank and grouped into stages of increasing difficulty.",
+          "After finishing you receive a score, a percentage, a level and a breakdown by area. The final stage awards a PDF certificate that anyone can verify through this site. The test is also available as a Telegram Mini App through our bot."
+        ]
+      },
+      {
+        "h": "Why we built it",
+        "p": [
+          "Many online “IQ tests” promise a precise number and then hide it behind a payment, or produce flattering figures with no basis. We wanted the opposite: a well-made set of puzzles, free to take, with a result that is honest about what it means.",
+          "That is why the site never shows an “IQ = N” figure. Our test has not been standardised on a representative population, and without that step any IQ number would be invented."
+        ]
+      },
+      {
+        "h": "Who it is for",
+        "ul": [
+          "People who enjoy logic puzzles and want a structured challenge.",
+          "Students and job seekers who want to get used to the abstract-reasoning tasks found in aptitude assessments.",
+          "Teachers and community organisers who want a light, engaging activity with a certificate at the end.",
+          "Anyone curious about how they handle numbers, patterns and shapes under a time limit."
+        ]
+      },
+      {
+        "h": "How we keep it fair",
+        "ul": [
+          "Answers are scored only on the server; correct answers and point values never reach the browser.",
+          "The timer runs on the server, so reloading the page neither adds nor removes time.",
+          "Questions are selected at random for each attempt.",
+          "Certificates carry a verification code, and the verification page shows data straight from our database."
+        ]
+      },
+      {
+        "h": "Important disclaimer",
+        "p": [
+          "Logic test is provided for educational and entertainment purposes only. It is not a clinical or psychometric instrument, it does not measure IQ, and its results are not a psychological, medical or professional diagnosis. Do not use the result to make decisions about health, education, employment or legal matters. If you have concerns about cognitive health or development, please consult a qualified specialist."
+        ]
+      },
+      {
+        "h": "Get in touch",
+        "p": [
+          "Questions, corrections and suggestions are welcome — see the Contact page for how to reach us."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Contact us",
+    "description": "How to reach the Logic test team with questions about results, certificates, privacy or advertising.",
+    "intro": "We read every message. Use the channels below for questions about your result or certificate, to report a mistake in a question, or to make a privacy request.",
+    "email_label": "Email",
+    "telegram_label": "Telegram",
+    "sections": [
+      {
+        "h": "What to include",
+        "ul": [
+          "For questions about a certificate — its verification code.",
+          "For account or privacy requests — the Telegram username you signed in with.",
+          "For bug reports — your device, browser and a short description of what happened."
+        ]
+      },
+      {
+        "h": "Response time",
+        "p": [
+          "We aim to reply within a few working days. Requests to access or delete personal data are given priority."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy Policy",
+    "description": "What data Logic test collects, how cookies and Google advertising work on this site, and how you can control or delete your data.",
+    "updated": "Last updated: 30 December 2026",
+    "intro": "This policy explains what information Logic test (iq.coffee-nap.uz, “the site”, “we”) collects when you use the site and its Telegram bot, why we collect it, who we share it with and what choices you have.",
+    "sections": [
+      {
+        "h": "1. Information we collect",
+        "ul": [
+          "Details you provide: your full name (shown on your result and certificate) and, optionally, a phone number.",
+          "Telegram account details when you sign in with Telegram or open the test in our bot: your Telegram ID, name, username, profile photo and language. We never receive your Telegram password or messages.",
+          "Test data: the answers you select, start and finish times, your score, percentage, level and certificate verification code.",
+          "Technical data: IP address, browser type and the date and time of requests, recorded in server logs and used to limit abuse.",
+          "Invitation and channel-membership status, where a stage of the test requires inviting friends or joining a Telegram channel."
+        ]
+      },
+      {
+        "h": "2. How we use information",
+        "ul": [
+          "To run the test, calculate and show your result and issue your certificate.",
+          "To let third parties verify a certificate: anyone who has a certificate’s verification code can see the name, score, percentage, level and date associated with it.",
+          "To keep your results available in your account across devices.",
+          "To protect the service against abuse and to fix errors.",
+          "To send your result to you in the Telegram bot, if you use it."
+        ]
+      },
+      {
+        "h": "3. Cookies and local storage",
+        "p": [
+          "The site itself uses a small amount of essential storage: a cookie that remembers your language, and browser local storage for your theme, your sign-in session, the test attempt in progress and your cookie choice. These are needed for the site to work and do not track you across other sites.",
+          "Advertising cookies are set by third parties, as described in the next section. You can accept or decline them in the cookie banner and change your choice at any time through “Cookie settings” in the footer."
+        ]
+      },
+      {
+        "h": "4. Advertising and Google AdSense",
+        "p": [
+          "We use, or plan to use, Google AdSense to display advertising. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this site or other websites.",
+          "Google’s use of advertising cookies, including the DoubleClick DART cookie, enables it and its partners to serve ads to you based on your visits to this site and/or other sites on the Internet.",
+          "You may opt out of personalised advertising by visiting Google Ads Settings: https://adssettings.google.com. You can also opt out of some third-party vendors’ use of cookies for personalised advertising at https://www.aboutads.info/choices or, in Europe, at https://www.youronlinechoices.eu.",
+          "For more detail on how Google uses information from sites that use its services, see https://policies.google.com/technologies/partner-sites. If you decline advertising cookies in our banner, ads may still be shown, but they will not be personalised using cookies on this site."
+        ]
+      },
+      {
+        "h": "5. Sharing with third parties",
+        "ul": [
+          "Telegram — to sign you in and deliver bot messages, under Telegram’s own privacy policy: https://telegram.org/privacy.",
+          "Google — for advertising, as described above.",
+          "Hosting and infrastructure providers that store data on our behalf.",
+          "Authorities, where the law requires it."
+        ],
+        "p": [
+          "We do not sell your personal information."
+        ]
+      },
+      {
+        "h": "6. Retention",
+        "p": [
+          "We keep account and result data for as long as your account exists so that certificates remain verifiable. Server logs are kept for a limited period and then deleted. You can ask us to delete your data at any time; a deleted certificate can no longer be verified."
+        ]
+      },
+      {
+        "h": "7. Your rights and choices",
+        "p": [
+          "Depending on where you live (for example under the GDPR or the CCPA), you may have the right to access, correct, delete or receive a copy of your personal data, and to object to or restrict certain processing, including the use of your data for personalised advertising. To exercise these rights, contact us using the details on the Contact page. You can also clear cookies and local storage in your browser at any time."
+        ]
+      },
+      {
+        "h": "8. Children",
+        "p": [
+          "The site is not directed at children under 13, and we do not knowingly collect personal information from them. If you believe a child has given us personal information, contact us and we will delete it."
+        ]
+      },
+      {
+        "h": "9. Security",
+        "p": [
+          "Traffic to the site is encrypted with HTTPS, scoring is performed on the server and access to the database is restricted. No online service can guarantee absolute security, but we work to protect your data against loss and misuse."
+        ]
+      },
+      {
+        "h": "10. Changes and contact",
+        "p": [
+          "We may update this policy; the date at the top shows the latest revision. Questions about this policy or your data can be sent through the Contact page."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of Service",
+    "description": "The rules for using Logic test: acceptable use, the educational and entertainment nature of results, intellectual property and liability.",
+    "updated": "Last updated: 30 December 2026",
+    "intro": "These terms govern your use of Logic test (iq.coffee-nap.uz) and its Telegram bot. By using the site you agree to them. If you do not agree, please do not use the site.",
+    "sections": [
+      {
+        "h": "1. The service",
+        "p": [
+          "Logic test provides an online logical-reasoning test, a result page and, at the final stage, a PDF certificate. The service is free of charge and may be supported by advertising. Some stages may become available only after conditions shown on the site are met, such as joining a Telegram channel or inviting friends."
+        ]
+      },
+      {
+        "h": "2. Results are for education and entertainment",
+        "p": [
+          "The test is not a standardised psychometric instrument. Results are provided for educational and entertainment purposes only. They are not an IQ score, a clinical assessment or a psychological, medical or professional diagnosis, and they must not be relied upon for decisions about health, education, employment or legal matters. A certificate confirms only the result of a specific attempt on this site."
+        ]
+      },
+      {
+        "h": "3. Your account",
+        "p": [
+          "You sign in with your Telegram account and are responsible for activity that takes place through it. Please enter your real name: it appears on your certificate and cannot be changed freely once saved."
+        ]
+      },
+      {
+        "h": "4. Acceptable use",
+        "p": [
+          "You agree not to:"
+        ],
+        "ul": [
+          "copy, publish or distribute test questions, figures or answers;",
+          "use bots, scripts or other automated means to take the test or collect its content;",
+          "attempt to obtain correct answers or scores by interfering with the service;",
+          "forge or alter certificates, or misrepresent a result;",
+          "create fake accounts or invitations to unlock stages;",
+          "disrupt the service or try to access data that is not yours."
+        ]
+      },
+      {
+        "h": "5. Intellectual property",
+        "p": [
+          "The questions, figures, texts, design, software and certificates of Logic test are protected by copyright and belong to the operator of the site or its licensors. You may share your own result and certificate. Any other reproduction or commercial use requires prior written permission."
+        ]
+      },
+      {
+        "h": "6. Advertising and third-party links",
+        "p": [
+          "The site may display advertisements provided by third parties such as Google and may link to third-party services such as Telegram. We are not responsible for the content or practices of those services. How advertising cookies are used is described in the Privacy Policy."
+        ]
+      },
+      {
+        "h": "7. Disclaimer of warranties",
+        "p": [
+          "The service is provided “as is” and “as available”, without warranties of any kind. We do not guarantee that it will be uninterrupted or error-free, or that results will be accurate or suitable for any particular purpose."
+        ]
+      },
+      {
+        "h": "8. Limitation of liability",
+        "p": [
+          "To the extent permitted by law, the operator of the site is not liable for any indirect or consequential loss arising from your use of the site or reliance on a result or certificate."
+        ]
+      },
+      {
+        "h": "9. Suspension",
+        "p": [
+          "We may restrict access or cancel results and certificates where these terms are violated, for example when a result was obtained dishonestly."
+        ]
+      },
+      {
+        "h": "10. Changes and governing law",
+        "p": [
+          "We may update these terms; continued use of the site after a change means you accept the updated terms. These terms are governed by the laws of the Republic of Uzbekistan. Questions can be sent through the Contact page."
+        ]
+      }
+    ]
   }
 }

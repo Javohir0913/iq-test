@@ -44,7 +44,7 @@ export function I18nProvider({ initialLang, children }: { initialLang: Lang; chi
 
   useEffect(() => {
     document.documentElement.lang = lang;
-    document.title = translate(lang, "meta.title");
+    // Sarlavha (title) har sahifada o‘ziga xos: uni server metadata belgilaydi (router.refresh yangilaydi)
   }, [lang]);
 
   const value = useMemo<I18nValue>(

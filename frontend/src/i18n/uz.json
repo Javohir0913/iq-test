@@ -71,7 +71,7 @@
     "final_title": "Tayyormisiz?",
     "final_text": "Tinch joy toping, {minutes} daqiqa vaqt ajrating va boshlang.",
     "winter_puzzle": "Qishki jumboq: qaysi kristall keyingisi?",
-    "disclaimer": "Natija ball, foiz va daraja sifatida beriladi. Test normalashtirilmagan, shuning uchun u IQ raqamini bermaydi.",
+    "disclaimer": "Natija ball, foiz va daraja sifatida beriladi. Test normalashtirilmagan, shuning uchun u IQ raqamini bermaydi. U ta’lim va ko‘ngilochar maqsadlar uchun mo‘ljallangan va klinik tashxis emas.",
     "footer": "© {year} Mantiqiy test",
     "wp": {
       "pick": "Qonuniyatni toping va javobni tanlang.",
@@ -83,6 +83,100 @@
       "best": "Rekord: {n}",
       "next": "Yana bitta",
       "real": "Haqiqiy testga o‘tish"
+    },
+    "guide": {
+      "title": "Test bo‘yicha qisqa qo‘llanma",
+      "intro": "Savollar qanday ko‘rinishda, natija qanday hisoblanadi va uni qanday tushunish kerak — hamda test nimani ayta olmasligi haqida ochiq gap.",
+      "sections": [
+        {
+          "h": "Bu qanday test?",
+          "p": [
+            "“Mantiqiy test” — so‘zsiz (noverbal) mantiqiy fikrlash testi. Unda deyarli hech narsa so‘z boyligi, maktab bilimlari yoki qaysi tilda gaplashishingizga bog‘liq emas: har bir topshiriq — yashirin qoidasi bor kichik vizual yoki sonli jumboq. Vazifangiz — qoidani topib, uni davom ettiradigan variantni tanlash.",
+            "Bunday topshiriqlar ko‘pincha matritsali yoki abstrakt fikrlash masalalari deb ataladi. Psixologlar ularni harakatchan intellekt — yodlangan bilimga tayanmasdan notanish masalalarni yechish qobiliyati bilan bog‘laydi. Shu sababli bir xil savollar to‘plami o‘zbek, rus va ingliz tillarida birdek ishlaydi."
+          ]
+        },
+        {
+          "h": "Uch yo‘nalish",
+          "p": [
+            "Har bir savol uch yo‘nalishdan biriga tegishli va natijangiz shu yo‘nalishlar bo‘yicha taqsimlab ko‘rsatiladi — qayerda kuchliroq ekaningizni ko‘rasiz."
+          ],
+          "ul": [
+            "Sonli mantiq — sonlar qatori va jadvallari. Bir sonni keyingisiga bog‘laydigan amalni izlaysiz: o‘zgarmas ayirma, nisbat, navbatlashuvchi qadamlar yoki ikki qoidaning birikmasi.",
+            "Naqsh va ketma-ketlik — katakdan katakka o‘zgarib boradigan shakllar to‘ri. Odatda bir belgi qator bo‘ylab, boshqasi ustun bo‘ylab o‘zgaradi, shuning uchun ikkalasini bir vaqtda kuzatish kerak.",
+            "Fazoviy tasavvur — buriladigan, aks ettiriladigan, buklanadigan yoki qismlardan yig‘iladigan shakllar. Bu yerda buyumni xayolan aylantira olish qo‘l keladi."
+          ]
+        },
+        {
+          "h": "Ball qanday hisoblanadi",
+          "p": [
+            "Har savolda oltita variant bor, faqat bittasini tanlaysiz. Baholash shunchaki “to‘g‘ri — noto‘g‘ri” emas: har bir variantning o‘z bali bor va u variant mantig‘i to‘liq qoidaga qanchalik yaqinligini aks ettiradi; eng yaxshi javob eng ko‘p ball beradi. Javobsiz qolgan savol hech narsa bermaydi, shuning uchun o‘ylab qilingan taxmin har doim bo‘sh qoldirishdan yaxshi.",
+            "Ballar qo‘shiladi va shu urinishdagi mumkin bo‘lgan maksimumga bo‘linadi — foiz hosil bo‘ladi. Foizga qarab qisqa tavsifli daraja aniqlanadi. Sarflangan vaqt va javob berilgan savollar soni ham ko‘rsatiladi.",
+            "Barcha hisob-kitob test tugagach serverda bajariladi. To‘g‘ri javoblar va variant ballari test davomida brauzerga yuborilmaydi, shuning uchun natijani oldindan ko‘rib yoki o‘zgartirib bo‘lmaydi."
+          ]
+        },
+        {
+          "h": "Bosqichlar, vaqt va sertifikat",
+          "p": [
+            "Test tobora uzayib va qiyinlashib boradigan bosqichlarga bo‘lingan. Har bosqichda savollar katta bankdan tasodifiy tanlanadi, shuning uchun ikki urinish kamdan-kam bir xil bo‘ladi. Har bosqichning o‘z vaqt chegarasi bor; taymer serverda yuradi, sahifa qayta yuklansa yoki aloqa uzilsa, to‘xtagan joyingizdan davom etasiz.",
+            "Oxirgi bosqichda ism, ball va daraja yozilgan PDF sertifikat beriladi. Har bir sertifikatda QR kod va tekshirish kodi bor; uni istalgan kishi tekshirish sahifasida tekshira oladi — u yerdagi ma’lumot PDF’dan emas, to‘g‘ridan-to‘g‘ri serverimizdan olinadi."
+          ]
+        },
+        {
+          "h": "Natija nimani anglatadi — va nimani anglatmaydi",
+          "p": [
+            "Natija aynan shu jumboqlar to‘plamini aynan shu kuni qanday yechganingizni ko‘rsatadi. U ball, foiz va daraja ko‘rinishida beriladi. Biz uni ataylab IQ soni sifatida ko‘rsatmaymiz: haqiqiy IQ ko‘rsatkichi uchun test katta reprezentativ tanlanmada standartlashtirilgan va malakali mutaxassis tomonidan nazorat ostida o‘tkazilgan bo‘lishi kerak. Bizning test bunday me’yorlashdan o‘tmagan.",
+            "Natijaga qadringiz yoki salohiyatingiz o‘lchovi sifatida emas, fikr-mulohaza va ko‘ngilochar mashg‘ulot sifatida qarang. Bu klinik baho ham, tashxis ham emas; undan ishga qabul qilish, o‘qishga kirish, tibbiy yoki huquqiy qarorlar uchun foydalanib bo‘lmaydi. Uyqu, stress, chalg‘ituvchi omillar va bunday jumboqlar bilan tanishlik natijaga sezilarli ta’sir qiladi."
+          ]
+        },
+        {
+          "h": "Halol urinish uchun maslahatlar",
+          "ul": [
+            "Tinch joy va dam olgan vaqtingizni tanlang. Charchoq mantiqiy topshiriqlarga ko‘pchilik o‘ylaganidan kuchliroq ta’sir qiladi.",
+            "Shakllar aniq ko‘rinadigan ekrandan foydalaning va test davomida bildirishnomalarni o‘chirib qo‘ying.",
+            "Avval eng oddiy qoidani izlang. Agar qoida har bir qator va har bir ustunni tushuntirsa — deyarli aniq o‘sha ko‘zda tutilgan.",
+            "Variantlarni chiqarib tashlang. Ikki-uchta aniq noto‘g‘ri javobni olib tashlash ko‘pincha ko‘zdan qochgan qoidani ochib beradi.",
+            "Bir savolda qotib qolmang. Savollar orasida erkin o‘tish va javobni o‘zgartirish mumkin — qiyin savolni belgilab, oxirida qayting.",
+            "Taymerga qarab turing va hamma savolga javob bering: bo‘sh javob — nol ball."
+          ]
+        }
+      ]
+    },
+    "faq": {
+      "title": "Ko‘p beriladigan savollar",
+      "items": [
+        {
+          "q": "Bu haqiqiy IQ testimi?",
+          "a": "Yo‘q. Unda ko‘plab intellekt testlaridagi kabi so‘zsiz mantiqiy jumboqlar ishlatiladi, lekin u reprezentativ tanlanmada standartlashtirilmagan, shuning uchun IQ sonini bermaydi. Siz ball, foiz va daraja olasiz."
+        },
+        {
+          "q": "Test bepulmi?",
+          "a": "Ha. Testdan o‘tish, natijani ko‘rish va sertifikatni yuklab olish bepul. Xarajatlarni qoplash uchun saytda reklama ko‘rsatilishi mumkin."
+        },
+        {
+          "q": "Nega Telegram orqali kirish kerak?",
+          "a": "Kirish urinishlaringizni bitta akkauntga bog‘laydi: natijalar istalgan qurilmadan ko‘rinadi, har bir sertifikat esa bitta tasdiqlangan ishtirokchiga tegishli bo‘ladi. Telegram’dan faqat asosiy profil ma’lumotlarini olamiz, parol yoki xabarlaringizni hech qachon olmaymiz."
+        },
+        {
+          "q": "Qancha vaqt ketadi?",
+          "a": "Bosqichga bog‘liq: eng qisqasi taxminan o‘n daqiqa, eng uzuni yarim soatdan kam. Savollar soni va vaqt chegarasi boshlashdan oldin ko‘rsatiladi."
+        },
+        {
+          "q": "Testni qayta topshirsa bo‘ladimi?",
+          "a": "Ha. Har urinish uchun savollar katta bankdan tasodifiy tanlanadi, shuning uchun qayta topshirish — yangi jumboqlar to‘plami. Oldingi natijalaringiz akkauntingizda saqlanadi."
+        },
+        {
+          "q": "Keyin to‘g‘ri javoblarni ko‘ramanmi?",
+          "a": "Yo‘q. Savollar banki hamma uchun adolatli bo‘lib qolishi uchun to‘g‘ri javoblar va variant ballari e’lon qilinmaydi. Siz umumiy ball, foiz, daraja va yo‘nalishlar bo‘yicha taqsimotni ko‘rasiz."
+        },
+        {
+          "q": "Sertifikat haqiqiyligini qanday tekshirish mumkin?",
+          "a": "Har bir sertifikatda QR kod va qisqa tekshirish kodi bor. Kodni skanerlab yoki tekshirish sahifasiga kiritib, serverimizda saqlangan ism, ball, daraja va sanani ko‘rish mumkin. Agar ular PDF’dagidan farq qilsa — hujjat o‘zgartirilgan."
+        },
+        {
+          "q": "Natijani yaxshilasa bo‘ladimi?",
+          "a": "Mashq yordam beradi: keng tarqalgan qoida turlarini — progressiyalar, burilishlar, belgilar birikmasini tanib olgach, ularni tezroq payqaysiz. Bu o‘sish qobiliyat o‘zgarishidan ko‘ra ko‘proq format bilan tanishlikni aks ettiradi — natijani o‘zgarmas o‘lchov deb qabul qilmaslikning yana bir sababi."
+        }
+      ]
     }
   },
   "start": {
@@ -277,5 +371,261 @@
       "friends_required": "Bu bosqichni ochish uchun do‘stlaringizni taklif qiling.",
       "stage_not_found": "Bu bosqich hozir mavjud emas."
     }
+  },
+  "footer": {
+    "nav": "Sayt haqida ma’lumot",
+    "about": "Biz haqimizda",
+    "contact": "Aloqa",
+    "privacy": "Maxfiylik siyosati",
+    "terms": "Foydalanish shartlari",
+    "verify": "Sertifikatni tekshirish",
+    "cookies": "Cookie sozlamalari",
+    "disclaimer": "“Mantiqiy test” — ta’limiy va ko‘ngilochar vosita. Natija IQ ko‘rsatkichi, klinik baho yoki psixologik tashxis emas."
+  },
+  "consent": {
+    "title": "Cookie va maxfiylik",
+    "text": "Sayt ishlashi uchun zarur ma’lumotlarni (til, mavzu, test sessiyasi) saqlaymiz. Ruxsat bersangiz, reklama hamkorlarimiz, jumladan Google, reklamani ko‘rsatish va moslashtirish uchun cookie fayllaridan foydalanishi mumkin.",
+    "more": "Maxfiylik siyosati",
+    "accept": "Barchasini qabul qilish",
+    "reject": "Faqat zarurlari"
+  },
+  "ads": {
+    "label": "Reklama"
+  },
+  "about": {
+    "title": "“Mantiqiy test” haqida",
+    "description": "“Mantiqiy test” nima, kimlar uchun, savollar va ball hisoblash qanday ishlaydi va nega natija tashxis emas, balki ta’lim va ko‘ngilochar maqsadda beriladi.",
+    "intro": "“Mantiqiy test” — o‘zbek, rus va ingliz tillaridagi bepul onlayn mantiqiy fikrlash testi. U vizual va sonli jumboqlar to‘plami, shaffof natija va tekshirib bo‘ladigan sertifikat taklif qiladi — o‘zini aslida bo‘lmagan narsa qilib ko‘rsatmasdan.",
+    "sections": [
+      {
+        "h": "Sayt nima",
+        "p": [
+          "Saytda vaqt chegarali so‘zsiz mantiqiy test joylashgan. Har bir urinish uch yo‘nalishdagi — sonli mantiq, naqsh va ketma-ketlik, fazoviy tasavvur — jumboqlardan iborat; ular savollar bankidan tasodifiy tanlanadi va qiyinligi ortib boradigan bosqichlarga birlashtirilgan.",
+          "Tugatgach, ball, foiz, daraja va yo‘nalishlar bo‘yicha taqsimotni olasiz. Oxirgi bosqichda PDF sertifikat beriladi, uni istalgan kishi shu saytda tekshira oladi. Test botimizda Telegram Mini App sifatida ham mavjud."
+        ]
+      },
+      {
+        "h": "Nega uni yaratdik",
+        "p": [
+          "Ko‘plab onlayn “IQ testlari” aniq son va’da qiladi, keyin uni to‘lov ortiga yashiradi yoki hech qanday asossiz xushomadli raqamlar beradi. Biz buning aksini xohladik: puxta tayyorlangan jumboqlar to‘plami, bepul va nimani anglatishini halol aytadigan natija.",
+          "Shuning uchun sayt hech qachon “IQ = N” ko‘rsatmaydi. Testimiz reprezentativ tanlanmada standartlashtirilmagan, bu qadamsiz esa har qanday IQ soni to‘qima bo‘lar edi."
+        ]
+      },
+      {
+        "h": "Kimlar uchun",
+        "ul": [
+          "Mantiqiy jumboqlarni yoqtiradigan va tartibli sinov istaganlar uchun.",
+          "Qobiliyat testlaridagi abstrakt fikrlash topshiriqlariga ko‘nikmoqchi bo‘lgan talabalar va ish izlovchilar uchun.",
+          "Oxirida sertifikat beriladigan yengil va qiziqarli mashg‘ulot kerak bo‘lgan o‘qituvchilar va hamjamiyat tashkilotchilari uchun.",
+          "Sonlar, naqshlar va shakllar bilan vaqt chegarasida qanday ishlashini bilmoqchi bo‘lgan har kim uchun."
+        ]
+      },
+      {
+        "h": "Adolatni qanday ta’minlaymiz",
+        "ul": [
+          "Javoblar faqat serverda baholanadi; to‘g‘ri javoblar va ballar brauzerga yetib bormaydi.",
+          "Taymer serverda yuradi: sahifani qayta yuklash vaqt qo‘shmaydi ham, ayirmaydi ham.",
+          "Har urinish uchun savollar tasodifiy tanlanadi.",
+          "Sertifikatda tekshirish kodi bor, tekshirish sahifasi esa ma’lumotni to‘g‘ridan-to‘g‘ri bazamizdan ko‘rsatadi."
+        ]
+      },
+      {
+        "h": "Muhim ogohlantirish",
+        "p": [
+          "“Mantiqiy test” faqat ta’limiy va ko‘ngilochar maqsadlarda taqdim etiladi. U klinik yoki psixometrik vosita emas, IQ ni o‘lchamaydi, natijalari esa psixologik, tibbiy yoki kasbiy tashxis emas. Natijadan sog‘liq, ta’lim, ish yoki huquqiy masalalar bo‘yicha qaror qabul qilishda foydalanmang. Kognitiv salomatlik yoki rivojlanish bo‘yicha xavotiringiz bo‘lsa, malakali mutaxassisga murojaat qiling."
+        ]
+      },
+      {
+        "h": "Biz bilan bog‘lanish",
+        "p": [
+          "Savol, tuzatish va takliflaringizni kutamiz — bog‘lanish usullari “Aloqa” sahifasida ko‘rsatilgan."
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "title": "Aloqa",
+    "description": "Natijalar, sertifikatlar, maxfiylik yoki reklama bo‘yicha savollar bilan “Mantiqiy test” jamoasiga qanday murojaat qilish mumkin.",
+    "intro": "Har bir xabarni o‘qiymiz. Natija yoki sertifikat haqidagi savollar, savoldagi xato haqida xabar berish yoki shaxsiy ma’lumotlar bo‘yicha so‘rov uchun quyidagi kanallardan foydalaning.",
+    "email_label": "E-pochta",
+    "telegram_label": "Telegram",
+    "sections": [
+      {
+        "h": "Xabarda nimani ko‘rsatish kerak",
+        "ul": [
+          "Sertifikat haqidagi savollarda — uning tekshirish kodi.",
+          "Akkaunt yoki ma’lumotlar bo‘yicha so‘rovlarda — siz kirgan Telegram foydalanuvchi nomi.",
+          "Xatolik haqidagi xabarlarda — qurilma, brauzer va nima bo‘lganining qisqa tavsifi."
+        ]
+      },
+      {
+        "h": "Javob muddati",
+        "p": [
+          "Bir necha ish kuni ichida javob berishga harakat qilamiz. Shaxsiy ma’lumotlarni ko‘rish yoki o‘chirish so‘rovlari birinchi navbatda ko‘rib chiqiladi."
+        ]
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Maxfiylik siyosati",
+    "description": "“Mantiqiy test” qanday ma’lumotlarni to‘playdi, saytda cookie va Google reklamasi qanday ishlaydi hamda ma’lumotlaringizni qanday boshqarish yoki o‘chirish mumkin.",
+    "updated": "Oxirgi yangilanish: 2026-yil 30-dekabr",
+    "intro": "Ushbu siyosat “Mantiqiy test” (iq.coffee-nap.uz, “sayt”, “biz”) saytdan va Telegram botidan foydalanganingizda qanday ma’lumotlarni to‘plashini, nima uchun to‘plashini, kimlarga berishini va sizda qanday tanlov borligini tushuntiradi.",
+    "sections": [
+      {
+        "h": "1. Qanday ma’lumotlarni to‘playmiz",
+        "ul": [
+          "Siz kiritadigan ma’lumotlar: ism-familiya (natija va sertifikatda ko‘rsatiladi) va, ixtiyoriy ravishda, telefon raqami.",
+          "Telegram orqali kirganingizda yoki testni botda ochganingizda Telegram akkaunti ma’lumotlari: Telegram ID, ism, foydalanuvchi nomi, profil rasmi va til. Telegram parolingiz yoki xabarlaringizni hech qachon olmaymiz.",
+          "Test ma’lumotlari: tanlangan javoblar, boshlanish va tugash vaqti, ball, foiz, daraja va sertifikatni tekshirish kodi.",
+          "Texnik ma’lumotlar: IP-manzil, brauzer turi, so‘rovlar sanasi va vaqti — server jurnallariga yoziladi va suiiste’moldan himoyalanish uchun ishlatiladi.",
+          "Taklif va kanalga a’zolik holati — agar test bosqichi do‘stlarni taklif qilishni yoki Telegram kanaliga qo‘shilishni talab qilsa."
+        ]
+      },
+      {
+        "h": "2. Ma’lumotlardan qanday foydalanamiz",
+        "ul": [
+          "Testni o‘tkazish, natijani hisoblash va ko‘rsatish, sertifikat berish uchun.",
+          "Uchinchi shaxslar sertifikatni tekshira olishi uchun: tekshirish kodiga ega har kim unga bog‘liq ism, ball, foiz, daraja va sanani ko‘ra oladi.",
+          "Natijalaringiz akkauntingizda turli qurilmalardan ko‘rinishi uchun.",
+          "Xizmatni suiiste’moldan himoya qilish va xatolarni tuzatish uchun.",
+          "Agar botdan foydalansangiz, natijani sizga Telegram botida yuborish uchun."
+        ]
+      },
+      {
+        "h": "3. Cookie va lokal xotira",
+        "p": [
+          "Saytning o‘zi oz miqdordagi zarur xotiradan foydalanadi: tilni eslab qoladigan cookie hamda mavzu, kirish sessiyasi, joriy urinish va cookie bo‘yicha tanlovingiz uchun brauzerning lokal xotirasi. Ular sayt ishlashi uchun kerak va sizni boshqa saytlarda kuzatmaydi.",
+          "Reklama cookie fayllarini keyingi bo‘limda tasvirlanganidek uchinchi tomonlar o‘rnatadi. Ularni bannerda qabul qilish yoki rad etish, tanlovni esa istalgan vaqtda sahifa pastidagi “Cookie sozlamalari” orqali o‘zgartirish mumkin."
+        ]
+      },
+      {
+        "h": "4. Reklama va Google AdSense",
+        "p": [
+          "Reklama ko‘rsatish uchun Google AdSense’dan foydalanamiz yoki foydalanishni rejalashtirmoqdamiz. Uchinchi tomon yetkazib beruvchilari, jumladan Google, ushbu yoki boshqa saytlarga oldingi tashriflaringiz asosida reklama ko‘rsatish uchun cookie fayllaridan foydalanadi.",
+          "Google’ning reklama cookie fayllaridan, jumladan DoubleClick DART cookie’dan foydalanishi unga va uning hamkorlariga ushbu sayt va/yoki internetdagi boshqa saytlarga tashriflaringiz asosida sizga reklama ko‘rsatish imkonini beradi.",
+          "Moslashtirilgan reklamadan Google reklama sozlamalarida voz kechishingiz mumkin: https://adssettings.google.com. Ayrim uchinchi tomon yetkazib beruvchilarining moslashtirilgan reklama uchun cookie’dan foydalanishidan https://www.aboutads.info/choices yoki Yevropada https://www.youronlinechoices.eu orqali ham voz kechish mumkin.",
+          "Google o‘z xizmatlaridan foydalanadigan saytlar ma’lumotlarini qanday ishlatishi haqida batafsil: https://policies.google.com/technologies/partner-sites. Bannerimizda reklama cookie’larini rad etsangiz, reklama baribir ko‘rsatilishi mumkin, lekin u ushbu saytdagi cookie asosida moslashtirilmaydi."
+        ]
+      },
+      {
+        "h": "5. Uchinchi shaxslarga berish",
+        "ul": [
+          "Telegram — kirish va bot xabarlarini yetkazish uchun, Telegram’ning o‘z maxfiylik siyosati asosida: https://telegram.org/privacy.",
+          "Google — yuqorida tasvirlanganidek, reklama uchun.",
+          "Ma’lumotlarni bizning nomimizdan saqlaydigan xosting va infratuzilma provayderlari.",
+          "Davlat organlari — qonun talab qilgan hollarda."
+        ],
+        "p": [
+          "Shaxsiy ma’lumotlaringizni sotmaymiz."
+        ]
+      },
+      {
+        "h": "6. Saqlash muddati",
+        "p": [
+          "Sertifikatlar tekshiriladigan bo‘lib qolishi uchun akkaunt va natija ma’lumotlarini akkauntingiz mavjud bo‘lgan davrda saqlaymiz. Server jurnallari cheklangan muddat saqlanadi va keyin o‘chiriladi. Ma’lumotlaringizni o‘chirishni istalgan vaqtda so‘rashingiz mumkin; o‘chirilgan sertifikatni tekshirib bo‘lmaydi."
+        ]
+      },
+      {
+        "h": "7. Huquqlaringiz va tanlovingiz",
+        "p": [
+          "Yashash joyingizga qarab (masalan, GDPR yoki CCPA bo‘yicha) shaxsiy ma’lumotlaringizni ko‘rish, tuzatish, o‘chirish yoki nusxasini olish, shuningdek ayrim ishlov berishga, jumladan ma’lumotlardan moslashtirilgan reklama uchun foydalanishga e’tiroz bildirish yoki uni cheklash huquqiga ega bo‘lishingiz mumkin. Bu huquqlardan foydalanish uchun “Aloqa” sahifasi orqali murojaat qiling. Shuningdek, brauzeringizda cookie va lokal xotirani istalgan vaqtda tozalashingiz mumkin."
+        ]
+      },
+      {
+        "h": "8. Bolalar",
+        "p": [
+          "Sayt 13 yoshdan kichik bolalarga mo‘ljallanmagan va biz ularning shaxsiy ma’lumotlarini ongli ravishda to‘plamaymiz. Agar bola bizga shaxsiy ma’lumot bergan deb hisoblasangiz, biz bilan bog‘laning — ularni o‘chiramiz."
+        ]
+      },
+      {
+        "h": "9. Xavfsizlik",
+        "p": [
+          "Sayt trafigi HTTPS orqali shifrlanadi, hisob-kitob serverda bajariladi, ma’lumotlar bazasiga kirish cheklangan. Hech bir onlayn xizmat mutlaq xavfsizlikni kafolatlay olmaydi, ammo biz ma’lumotlaringizni yo‘qolish va noqonuniy foydalanishdan himoya qilishga harakat qilamiz."
+        ]
+      },
+      {
+        "h": "10. O‘zgarishlar va aloqa",
+        "p": [
+          "Ushbu siyosatni yangilashimiz mumkin; yuqoridagi sana oxirgi tahrirni ko‘rsatadi. Siyosat yoki ma’lumotlaringiz haqidagi savollarni “Aloqa” sahifasi orqali yuborishingiz mumkin."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Foydalanish shartlari",
+    "description": "“Mantiqiy test”dan foydalanish qoidalari: ruxsat etilgan foydalanish, natijalarning ta’limiy va ko‘ngilochar xususiyati, intellektual mulk va javobgarlik.",
+    "updated": "Oxirgi yangilanish: 2026-yil 30-dekabr",
+    "intro": "Ushbu shartlar “Mantiqiy test” (iq.coffee-nap.uz) va uning Telegram botidan foydalanishni tartibga soladi. Saytdan foydalanib, siz ularga rozilik bildirasiz. Rozi bo‘lmasangiz, iltimos, saytdan foydalanmang.",
+    "sections": [
+      {
+        "h": "1. Xizmat",
+        "p": [
+          "“Mantiqiy test” onlayn mantiqiy fikrlash testi, natija sahifasi va oxirgi bosqichda PDF sertifikat taqdim etadi. Xizmat bepul va reklama hisobiga qo‘llab-quvvatlanishi mumkin. Ayrim bosqichlar faqat saytda ko‘rsatilgan shartlar bajarilgach ochilishi mumkin, masalan Telegram kanaliga qo‘shilish yoki do‘stlarni taklif qilish."
+        ]
+      },
+      {
+        "h": "2. Natijalar — ta’lim va ko‘ngilochar maqsadda",
+        "p": [
+          "Test standartlashtirilgan psixometrik vosita emas. Natijalar faqat ta’limiy va ko‘ngilochar maqsadlarda beriladi. Ular IQ ko‘rsatkichi, klinik baho, psixologik, tibbiy yoki kasbiy tashxis emas va sog‘liq, ta’lim, ish yoki huquqiy masalalar bo‘yicha qarorlarda ularga tayanib bo‘lmaydi. Sertifikat faqat shu saytdagi muayyan urinish natijasini tasdiqlaydi."
+        ]
+      },
+      {
+        "h": "3. Akkauntingiz",
+        "p": [
+          "Siz Telegram akkauntingiz orqali kirasiz va u orqali bajarilgan harakatlar uchun javobgarsiz. Iltimos, haqiqiy ismingizni kiriting: u sertifikatda ko‘rsatiladi va saqlangandan keyin erkin o‘zgartirib bo‘lmaydi."
+        ]
+      },
+      {
+        "h": "4. Ruxsat etilgan foydalanish",
+        "p": [
+          "Siz quyidagilarni qilmaslikka rozilik bildirasiz:"
+        ],
+        "ul": [
+          "test savollari, rasmlari yoki javoblarini nusxalash, e’lon qilish yoki tarqatish;",
+          "testdan o‘tish yoki uning mazmunini yig‘ish uchun botlar, skriptlar va boshqa avtomatik vositalardan foydalanish;",
+          "xizmat ishiga aralashib, to‘g‘ri javoblar yoki ballarni olishga urinish;",
+          "sertifikatlarni qalbakilashtirish yoki o‘zgartirish, natijani noto‘g‘ri ko‘rsatish;",
+          "bosqichlarni ochish uchun soxta akkauntlar yoki takliflar yaratish;",
+          "xizmat ishini buzish yoki o‘zingizga tegishli bo‘lmagan ma’lumotlarga kirishga urinish."
+        ]
+      },
+      {
+        "h": "5. Intellektual mulk",
+        "p": [
+          "“Mantiqiy test”ning savollari, rasmlari, matnlari, dizayni, dasturiy ta’minoti va sertifikatlari mualliflik huquqi bilan himoyalangan hamda sayt operatoriga yoki uning litsenziarlariga tegishli. O‘z natijangiz va sertifikatingizni ulashishingiz mumkin. Boshqa har qanday ko‘paytirish yoki tijorat maqsadida foydalanish uchun oldindan yozma ruxsat kerak."
+        ]
+      },
+      {
+        "h": "6. Reklama va tashqi havolalar",
+        "p": [
+          "Saytda Google kabi uchinchi tomonlarning reklamasi ko‘rsatilishi va Telegram kabi tashqi xizmatlarga havolalar bo‘lishi mumkin. Biz bu xizmatlarning mazmuni va amaliyoti uchun javobgar emasmiz. Reklama cookie fayllaridan foydalanish Maxfiylik siyosatida tasvirlangan."
+        ]
+      },
+      {
+        "h": "7. Kafolatlardan voz kechish",
+        "p": [
+          "Xizmat “boricha” va “mavjud bo‘lganicha”, hech qanday kafolatsiz taqdim etiladi. Uning uzluksiz va xatosiz ishlashini yoki natijalar aniq va muayyan maqsadga yaroqli bo‘lishini kafolatlamaymiz."
+        ]
+      },
+      {
+        "h": "8. Javobgarlikni cheklash",
+        "p": [
+          "Qonun yo‘l qo‘ygan doirada sayt operatori saytdan foydalanish yoki natija yoxud sertifikatga tayanish oqibatida yuzaga kelgan bilvosita zararlar uchun javobgar emas."
+        ]
+      },
+      {
+        "h": "9. Kirishni cheklash",
+        "p": [
+          "Ushbu shartlar buzilganda, masalan natija nohalol yo‘l bilan olinganda, kirishni cheklashimiz yoki natija va sertifikatlarni bekor qilishimiz mumkin."
+        ]
+      },
+      {
+        "h": "10. O‘zgarishlar va qo‘llaniladigan huquq",
+        "p": [
+          "Ushbu shartlarni yangilashimiz mumkin; o‘zgarishlardan keyin saytdan foydalanishni davom ettirsangiz, yangilangan shartlarni qabul qilgan bo‘lasiz. Shartlar O‘zbekiston Respublikasi qonunchiligi bilan tartibga solinadi. Savollarni “Aloqa” sahifasi orqali yuborishingiz mumkin."
+        ]
+      }
+    ]
   }
 }

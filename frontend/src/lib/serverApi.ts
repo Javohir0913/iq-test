@@ -1,10 +1,13 @@
 // Server komponentlari uchun backend so‘rovlari (ichki tarmoq orqali)
-import { cookies } from "next/headers";
-import { LANG_COOKIE, toLang, type Lang } from "@/i18n/core";
+import { cookies, headers } from "next/headers";
+import { LANG_COOKIE, LANGS, toLang, type Lang } from "@/i18n/core";
 
 const BASE = process.env.BACKEND_INTERNAL_URL || "http://backend:8000";
 
+/** Joriy til: middleware aniqlagan "x-lang" (?lang= → cookie → Accept-Language), bo‘lmasa cookie */
 export async function serverLang(): Promise<Lang> {
+  const negotiated = (await headers()).get("x-lang") as Lang | null;
+  if (negotiated && LANGS.includes(negotiated)) return negotiated;
   return toLang((await cookies()).get(LANG_COOKIE)?.value);
 }
 

@@ -1,5 +1,4 @@
 // Bosh sahifa – server komponenti: tez yuklanishi uchun animatsiyalar faqat CSS bilan.
-import { cookies } from "next/headers";
 import { FloatingShapes } from "@/components/FloatingShapes";
 import { Header } from "@/components/Header";
 import { HeroPuzzle } from "@/components/HeroPuzzle";
@@ -10,7 +9,11 @@ import { IceField } from "@/components/WinterPuzzle";
 import { WinterGame } from "@/components/WinterGame";
 import { currentSeason } from "@/lib/season";
 import { ButtonLink } from "@/components/button";
-import { LANG_COOKIE, toLang, translate, translateList, type Lang } from "@/i18n/core";
+import { translate, translateList, type Lang } from "@/i18n/core";
+import { AdSlot } from "@/components/AdSlot";
+import { DocSections, type DocSection } from "@/components/DocPage";
+import { serverLang } from "@/lib/serverApi";
+import { SITE_URL } from "@/lib/site";
 import { getServerMeta } from "@/lib/serverMeta";
 
 export const dynamic = "force-dynamic";
@@ -18,13 +21,23 @@ export const dynamic = "force-dynamic";
 const d = (s: number) => ({ ["--delay" as string]: `${s}s` });
 
 export default async function HomePage() {
-  const lang: Lang = toLang((await cookies()).get(LANG_COOKIE)?.value);
+  const lang: Lang = await serverLang();
   const meta = await getServerMeta();
   const winter = currentSeason() === "winter";
   const t = (key: string, vars?: Record<string, string | number>) => translate(lang, key, vars);
   const vars = { count: meta.question_count, minutes: meta.duration_minutes };
   const steps = translateList<{ title: string; text: string }>(lang, "home.steps");
   const stepIcons = [Grid, Clock, Flag];
+  const guide = translateList<DocSection>(lang, "home.guide.sections");
+  const faq = translateList<{ q: string; a: string }>(lang, "home.faq.items");
+  const jsonLd = [
+    { "@context": "https://schema.org", "@type": "WebSite", name: t("common.brand"), url: SITE_URL, inLanguage: lang },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      mainEntity: faq.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+    },
+  ];
 
   const categories = [
     { key: "numeric", icon: <span className="tabular text-xl font-bold">2·4·8</span>, tone: "bg-accent-strong text-white" },
@@ -142,6 +155,35 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* Reklama joyi: ikki kontent bo‘limi orasida, tugmalardan uzoqda */}
+        <AdSlot placement="home" lang={lang} className="!py-0 pb-16" />
+
+        {/* Qo‘llanma: ball qanday hisoblanadi, metodika, maslahatlar */}
+        <section id="guide" className="scroll-mt-20 border-t border-line/70 bg-surface-2/60">
+          <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("home.guide.title")}</h2>
+            <p className="mt-3 text-lg leading-relaxed text-muted">{t("home.guide.intro")}</p>
+            <DocSections sections={guide} />
+          </article>
+        </section>
+
+        {/* Savol-javoblar */}
+        <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
+          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">{t("home.faq.title")}</h2>
+          <div className="mt-8 divide-y divide-line rounded-panel border border-line bg-surface shadow-soft">
+            {faq.map((f, i) => (
+              <details key={i} className="group px-5 py-4 sm:px-6">
+                <summary className="focus-ring flex cursor-pointer list-none items-center justify-between gap-4 rounded font-semibold tracking-tight [&::-webkit-details-marker]:hidden">
+                  {f.q}
+                  <span aria-hidden className="text-xl leading-none text-muted transition-transform duration-200 group-open:rotate-45">+</span>
+                </summary>
+                <p className="mt-3 leading-relaxed text-ink/80">{f.a}</p>
+              </details>
+            ))}
+          </div>
+        </section>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+
         {/* Yakuniy chaqiriq */}
         <section className="mx-auto max-w-6xl px-4 pb-20 sm:px-6">
           <div className="reveal relative isolate overflow-hidden rounded-[28px] bg-night px-6 py-12 text-white sm:px-12 sm:py-16">
@@ -161,14 +203,6 @@ export default async function HomePage() {
           <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted">{t("home.disclaimer")}</p>
         </section>
       </main>
-      <footer className="border-t border-line/70">
-        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-6 text-sm text-muted sm:px-6">
-          <span>{t("home.footer", { year: new Date().getFullYear() })}</span>
-          <span className="tabular">
-            {meta.question_count} · {meta.duration_minutes} · A–F
-          </span>
-        </div>
-      </footer>
     </>
   );
 }
