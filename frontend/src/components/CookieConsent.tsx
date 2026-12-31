@@ -20,6 +20,16 @@ export function CookieConsent() {
     return () => window.removeEventListener(CONSENT_EVENT, reopen);
   }, []);
 
+  // Google "anchor" reklamasi pastga yopishganda <body> ga padding-bottom qo‘shadi – banner uning ustida turadi
+  const [lift, setLift] = useState(0);
+  useEffect(() => {
+    if (!open) return;
+    const read = () => setLift(Math.max(0, parseFloat(getComputedStyle(document.body).paddingBottom) || 0));
+    read();
+    const id = setInterval(read, 1000);
+    return () => clearInterval(id);
+  }, [open]);
+
   if (!open || pathname.startsWith("/test/")) return null;
 
   const choose = (value: Consent) => {
@@ -28,7 +38,7 @@ export function CookieConsent() {
   };
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-0 z-[45] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
+    <div style={{ bottom: lift }} className="pointer-events-none fixed inset-x-0 z-[45] p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-5">
       <section
         role="dialog"
         aria-label={t("consent.title")}

@@ -16,9 +16,10 @@ export function adsenseClient(): string | null {
   return v && /^ca-pub-\d{16}$/.test(v) ? v : null;
 }
 
-export type AdPlacement = "home" | "content" | "result";
+export type AdPlacement = "home_top" | "home_mid" | "home_bottom" | "result_top" | "result_bottom" | "content";
 
-/** Reklama bloki ID'si (ADSENSE_SLOT_HOME / _CONTENT / _RESULT – AdSense kabinetidagi ad unit raqami) */
+/** Reklama bloki ID'si: ADSENSE_SLOT_HOME_TOP / _HOME_MID / _HOME_BOTTOM / _RESULT_TOP / _RESULT_BOTTOM / _CONTENT
+ *  (AdSense kabinetidagi ad unit raqami). Bo‘sh bo‘lsa blok umuman chizilmaydi. */
 export function adsenseSlot(placement: AdPlacement): string | null {
   const v = process.env[`ADSENSE_SLOT_${placement.toUpperCase()}`]?.trim();
   return v && /^\d{6,20}$/.test(v) ? v : null;

@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Header } from "@/components/Header";
 import { Check, Clock, CloudOff, Download, Link, Refresh, Send, Share, Spinner } from "@/components/icons";
 import { CategoryBar, CountUp, ScoreRing } from "@/components/result";
+import { useResultAds } from "@/components/ResultAds";
 import { DecorStar, Grid3, Star, Triangle } from "@/components/shapes";
 import { Button, ButtonLink, Card, Modal, Skeleton, StateView } from "@/components/ui";
 import { localized, useI18n } from "@/i18n";
@@ -34,6 +35,7 @@ export default function ResultPage() {
   const [token, setToken] = useState<string | null>(null);
   const [shareOpen, setShareOpen] = useState(false);
   const { webApp } = useTelegram();
+  const ads = useResultAds();
 
   const fetchResult = useCallback(async () => {
     if (authStatus === "loading") return;
@@ -144,6 +146,9 @@ export default function ResultPage() {
             </div>
           </motion.div>
 
+          {/* Reklama joyi: asosiy natija va batafsil tahlil orasida (yaqinida tugma yo‘q) */}
+          {ads.top}
+
           {/* Kategoriyalar */}
           <div className="mt-6 grid gap-6 md:grid-cols-[1.4fr_1fr]">
             <Card className="p-6 sm:p-8">
@@ -219,6 +224,9 @@ export default function ResultPage() {
             </p>
           )}
           <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted">{t("result.disclaimer")}</p>
+
+          {/* Reklama joyi: sahifa oxirida, barcha tugmalardan keyin */}
+          {ads.bottom}
         </div>
       </main>
 

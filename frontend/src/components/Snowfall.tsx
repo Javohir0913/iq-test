@@ -147,6 +147,8 @@ export function Snowfall() {
     let gust = 0;
     let gustTarget = 0;
     let nextGust = 4 + Math.random() * 6;
+    let adScan = 0;
+    let adEls: HTMLElement[] = [];
 
     const isDark = () => document.documentElement.classList.contains("dark");
     let imgs = sprites(isDark());
@@ -305,6 +307,15 @@ export function Snowfall() {
         }
       }
       ctx.globalAlpha = 1;
+      // Reklama ustiga qor chizilmaydi (AdSense: reklamani boshqa element to‘smasligi kerak)
+      if (now - adScan > 1000) {
+        adScan = now;
+        adEls = Array.from(document.querySelectorAll<HTMLElement>("ins.adsbygoogle, [data-ad-area]"));
+      }
+      for (const el of adEls) {
+        const r = el.getBoundingClientRect();
+        if (r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < h) ctx.clearRect(r.left, r.top, r.width, r.height);
+      }
       raf = requestAnimationFrame(tick);
     };
 

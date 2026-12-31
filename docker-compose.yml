@@ -52,9 +52,12 @@ services:
       SITE_URL: ${SITE_URL:-https://iq.coffee-nap.uz}
       CONTACT_EMAIL: ${CONTACT_EMAIL:-}
       ADSENSE_CLIENT: ${ADSENSE_CLIENT:-}
-      ADSENSE_SLOT_HOME: ${ADSENSE_SLOT_HOME:-}
+      ADSENSE_SLOT_HOME_TOP: ${ADSENSE_SLOT_HOME_TOP:-}
+      ADSENSE_SLOT_HOME_MID: ${ADSENSE_SLOT_HOME_MID:-}
+      ADSENSE_SLOT_HOME_BOTTOM: ${ADSENSE_SLOT_HOME_BOTTOM:-}
+      ADSENSE_SLOT_RESULT_TOP: ${ADSENSE_SLOT_RESULT_TOP:-}
+      ADSENSE_SLOT_RESULT_BOTTOM: ${ADSENSE_SLOT_RESULT_BOTTOM:-}
       ADSENSE_SLOT_CONTENT: ${ADSENSE_SLOT_CONTENT:-}
-      ADSENSE_SLOT_RESULT: ${ADSENSE_SLOT_RESULT:-}
     healthcheck:
       test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 10s

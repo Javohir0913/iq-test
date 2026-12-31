@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import { I18nProvider } from "@/i18n";
 import { translate } from "@/i18n/core";
@@ -40,6 +41,8 @@ export function generateViewport(): Viewport {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const lang = await getLang();
   const adsClient = adsenseClient();
+  // Test jarayoni to‘liq reklamasiz: /test sahifasida AdSense skripti (Auto ads ham) yuklanmaydi
+  const adFreePage = ((await headers()).get("x-pathname") ?? "").startsWith("/test/");
   return (
     <html lang={lang} data-season={currentSeason() ?? undefined} suppressHydrationWarning>
       <head>
@@ -54,11 +57,13 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         {adsClient && (
           <>
             <meta name="google-adsense-account" content={adsClient} />
-            <script
-              async
-              src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`}
-              crossOrigin="anonymous"
-            />
+            {!adFreePage && (
+              <script
+                async
+                src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsClient}`}
+                crossOrigin="anonymous"
+              />
+            )}
           </>
         )}
         <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />

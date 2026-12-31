@@ -27,6 +27,8 @@ export function middleware(req: NextRequest) {
 
   const headers = new Headers(req.headers);
   headers.set("x-lang", lang);
+  // Layout /test sahifasida reklama skriptini yuklamasligi uchun
+  headers.set("x-pathname", req.nextUrl.pathname);
   const res = NextResponse.next({ request: { headers } });
   // Havoladagi ?lang= tanlovi keyingi sahifalarda ham saqlansin
   if (isLang(param) && param !== cookie) {

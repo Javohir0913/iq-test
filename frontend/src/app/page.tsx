@@ -104,6 +104,9 @@ export default async function HomePage() {
           </div>
         </section>
 
+        {/* Reklama №1: hero ostida, CTA tugmalaridan alohida bo‘limda */}
+        <AdSlot placement="home_top" lang={lang} format="horizontal" />
+
         {/* Qanday ishlaydi */}
         <section id="how" className="scroll-mt-20 border-y border-line/70 bg-surface-2/60">
           <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
@@ -155,9 +158,6 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {/* Reklama joyi: ikki kontent bo‘limi orasida, tugmalardan uzoqda */}
-        <AdSlot placement="home" lang={lang} className="!py-0 pb-16" />
-
         {/* Qo‘llanma: ball qanday hisoblanadi, metodika, maslahatlar */}
         <section id="guide" className="scroll-mt-20 border-t border-line/70 bg-surface-2/60">
           <article className="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:py-24">
@@ -166,6 +166,9 @@ export default async function HomePage() {
             <DocSections sections={guide} />
           </article>
         </section>
+
+        {/* Reklama №2: qo‘llanma va savol-javoblar orasida */}
+        <AdSlot placement="home_mid" lang={lang} className="!pb-0" />
 
         {/* Savol-javoblar */}
         <section id="faq" className="mx-auto max-w-3xl scroll-mt-20 px-4 py-16 sm:px-6 lg:py-24">
@@ -202,6 +205,9 @@ export default async function HomePage() {
           </div>
           <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted">{t("home.disclaimer")}</p>
         </section>
+
+        {/* Reklama №3: sahifa oxirida, yakuniy tugmadan keyin */}
+        <AdSlot placement="home_bottom" lang={lang} className="!pt-0" />
       </main>
     </>
   );

@@ -390,3 +390,8 @@ html[data-season="winter"] .snowcap:focus-visible::after {
 .wp-shake {
   animation: wp-shake 0.4s ease;
 }
+
+/* Reklama bloklari: Google reklama topa olmasa (unfilled) – joy to‘liq yig‘iladi, bo‘sh quti qolmaydi */
+.ad-slot:has(ins.adsbygoogle[data-ad-status="unfilled"]) {
+  display: none;
+}
